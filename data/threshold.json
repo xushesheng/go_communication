@@ -1,0 +1,142 @@
+{
+  "version": 1,
+  "modules": [
+    {
+      "key": "channel",
+      "name": "信道模块",
+      "temperature": {
+        "enabled": true,
+        "min": -20,
+        "max": 70,
+        "unit": "℃"
+      },
+      "voltage": {
+        "enabled": true,
+        "min": 10,
+        "max": 30,
+        "unit": "V"
+      },
+      "current": {
+        "enabled": true,
+        "min": 5,
+        "max": 150,
+        "unit": "mA"
+      }
+    },
+    {
+      "key": "rf",
+      "name": "射频模块",
+      "temperature": {
+        "enabled": true,
+        "min": -20,
+        "max": 70,
+        "unit": "℃"
+      },
+      "voltage": {
+        "enabled": true,
+        "min": 10,
+        "max": 30,
+        "unit": "V"
+      },
+      "current": {
+        "enabled": true,
+        "min": 5,
+        "max": 150,
+        "unit": "mA"
+      }
+    },
+    {
+      "key": "based",
+      "name": "基带模块",
+      "temperature": {
+        "enabled": true,
+        "min": -20,
+        "max": 70,
+        "unit": "℃"
+      },
+      "voltage": {
+        "enabled": true,
+        "min": 10,
+        "max": 30,
+        "unit": "V"
+      },
+      "current": {
+        "enabled": true,
+        "min": 5,
+        "max": 150,
+        "unit": "mA"
+      }
+    },
+    {
+      "key": "power1",
+      "name": "功放1",
+      "temperature": {
+        "enabled": true,
+        "min": -20,
+        "max": 70,
+        "unit": "℃"
+      },
+      "voltage": {
+        "enabled": true,
+        "min": 10,
+        "max": 30,
+        "unit": "V"
+      },
+      "current": {
+        "enabled": true,
+        "min": 5,
+        "max": 150,
+        "unit": "mA"
+      }
+    },
+    {
+      "key": "power2",
+      "name": "功放2",
+      "temperature": {
+        "enabled": true,
+        "min": -20,
+        "max": 70,
+        "unit": "℃"
+      },
+      "voltage": {
+        "enabled": true,
+        "min": 10,
+        "max": 30,
+        "unit": "V"
+      },
+      "current": {
+        "enabled": true,
+        "min": 5,
+        "max": 150,
+        "unit": "mA"
+      }
+    },
+    {
+      "key": "powerModule",
+      "name": "电源模块",
+      "temperature": {
+        "enabled": true,
+        "min": -20,
+        "max": 70,
+        "unit": "℃"
+      },
+      "voltage": {
+        "enabled": true,
+        "min": 10,
+        "max": 30,
+        "unit": "V"
+      },
+      "current": {
+        "enabled": true,
+        "min": 5,
+        "max": 150,
+        "unit": "mA"
+      }
+    }
+  ],
+  "snr": {
+    "goodDb": 20,
+    "warnDb": 10,
+    "unit": "dB"
+  }
+}

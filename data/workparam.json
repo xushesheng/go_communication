@@ -1,0 +1,15 @@
+[
+  {
+    "adaHopMaxFre": 1392,
+    "adaHopMinFre": 1136,
+    "allSlient": 1,
+    "bandwidthSet": 0,
+    "encryption": 0,
+    "fixedFrequency": 1136,
+    "maxFreThreshold": 1944,
+    "minFreThreshold": 1136,
+    "powerSet": 3,
+    "siteAttribute": 1,
+    "workMode": 0
+  }
+]

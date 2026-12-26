@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="utf-8">
+    <meta name="renderer" content="webkit|ie-comp|ie-stand">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+    <title>{{i18n "debugging_test"}}</title>
+    <link href="assets/css/bootstrap.min.css" rel="stylesheet"/>
+    <link rel="stylesheet" href="assets/css/ace.min.css"/>
+    <link rel="stylesheet" href="assets/css/font-awesome.min.css"/>
+    <link rel="stylesheet" href="/css/style.css"/>
+    <link rel="stylesheet" href="/css/theme-sky.css"/>
+    <link rel="stylesheet" href="/css/theme-glass.css"/>
+    <script>window.I18N=window.I18N||{dict:{},t:function(k,f){return f||k;}};</script>
+	<script src="/i18n/messages.js"></script>
+	<script src="/js/i18n-switch.js"></script>
+	<script src="/js/jquery-1.9.1.min.js"></script>
+    <script src="assets/js/bootstrap.min.js"></script>
+    <script src="assets/layer/layer.js" type="text/javascript"></script>
+    <style>
+        body {
+            background: transparent;
+            color: #dbe9ff;
+            font-size: 13px;
+        }
+
+        .debug-page {
+            padding: 10px 10px 12px;
+        }
+
+        .compact-row {
+            margin-left: -6px;
+            margin-right: -6px;
+        }
+
+        .compact-row > [class*='col-'] {
+            padding-left: 6px;
+            padding-right: 6px;
+        }
+
+        .form-group {
+            margin-bottom: 12px;
+        }
+
+        .form-control {
+            color: #1f2d3d;
+        }
+
+        .control-medium {
+            max-width: 220px;
+        }
+
+        .config-actions {
+            margin-top: 10px;
+        }
+
+        .config-actions .btn {
+            min-width: 118px;
+        }
+    </style>
+</head>
+<body>
+<div class="page-content clearfix debug-page">
+    <div class="row compact-row">
+        <div class="col-sm-6">
+            <div class="config-card">
+                <div class="card-title">{{i18n "modulation_mode_setting"}}</div>
+                <div class="card-body-inner">
+                    <div class="form-group">
+                        <label for="modulationCode">{{i18n "modulation_mode"}}</label>
+                        <select class="form-control control-medium" id="modulationCode">
+                            <option value="0">QPSK码率一</option>
+                            <option value="1">QPSK码率二</option>
+                            <option value="2">QPSK码率三</option>
+                            <option value="3">16QAM码率一</option>
+                            <option value="4">16QAM码率二</option>
+                            <option value="5">16QAM码率三</option>
+                            <option value="6">64QAM</option>
+                        </select>
+                    </div>
+                    <div class="config-actions">
+                        <button type="button" class="btn btn-success btn-sm" onclick="submitModulation()">{{i18n "transmission_modulation_mode"}}</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-sm-6">
+            <div class="config-card">
+                <div class="card-title">{{i18n "test_signal_enable"}}</div>
+                <div class="card-body-inner">
+                    <div class="form-group">
+                        <label for="testSignalCode">{{i18n "test_signal"}}</label>
+                        <select class="form-control control-medium" id="testSignalCode">
+                            <option value="1">{{i18n "enable"}}</option>
+                            <option value="2">{{i18n "suspend"}}</option>
+                        </select>
+                    </div>
+                    <div class="config-actions">
+                        <button type="button" class="btn btn-success btn-sm" onclick="submitTestSignal()">{{i18n "send_test_signal"}}</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row compact-row">
+        <div class="col-sm-6">
+            <div class="config-card">
+                <div class="card-title">{{i18n "networking_data_sending_test"}}</div>
+                <div class="card-body-inner">
+                    <div class="form-group">
+                        <label for="networkTestCode">{{i18n "send_test"}}</label>
+                        <select class="form-control control-medium" id="networkTestCode">
+                            <option value="1">{{i18n "start_sending"}}</option>
+                            <option value="2">{{i18n "stop_sending"}}</option>
+                        </select>
+                    </div>
+                    <div class="config-actions">
+                        <button type="button" class="btn btn-success btn-sm" onclick="submitNetworkTest()">{{i18n "send_networking_test"}}</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-sm-6">
+            <div class="config-card">
+                <div class="card-title">{{i18n "data_self_loopback"}}</div>
+                <div class="card-body-inner">
+                    <div class="form-group">
+                        <label for="loopbackCode">{{i18n "self_loopback"}}</label>
+                        <select class="form-control control-medium" id="loopbackCode">
+                            <option value="1">{{i18n "disable_self_loopback"}}</option>
+                            <option value="2">{{i18n "enable_self_loopback"}}</option>
+                        </select>
+                    </div>
+                    <div class="config-actions">
+                        <button type="button" class="btn btn-success btn-sm" onclick="submitLoopback()">{{i18n "transmission_self_loopback"}}</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row compact-row">
+        <div class="col-sm-6">
+            <div class="config-card">
+                <div class="card-title">{{i18n "transmission_attenuation_coefficient"}}</div>
+                <div class="card-body-inner">
+                    <div class="form-group">
+                        <label for="attenuationValue">{{i18n "attenuation_coefficient"}}</label>
+                        <input type="number" class="form-control control-medium" id="attenuationValue" min="1" max="32767" value="1">
+                    </div>
+                    <div class="config-actions">
+                        <button type="button" class="btn btn-success btn-sm" onclick="submitAttenuation()">{{i18n "transmission_attenuation_coefficient_2"}}</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    function postDebug(url, data) {
+        $.ajax({
+            type: "POST",
+            url: url,
+            data: data,
+            success: function (response) {
+                if (response && response.success) {
+                    layer.msg(response.message, {icon: 6, time: 1200});
+                    return;
+                }
+                layer.msg(response && response.message ? response.message : I18N.t('setting_failed','设置失败'), {icon: 5, time: 2000});
+            },
+            error: function () {
+                layer.msg(I18N.t('request_failed_please_try_again','请求失败，请重试'), {icon: 5, time: 2000});
+            }
+        });
+    }
+
+    function readNumber(selector, label, min, max) {
+        var value = parseInt($(selector).val(), 10);
+        if (isNaN(value) || value < min || value > max) {
+            layer.msg(label + I18N.t('must_be_between','范围应为 ') + min + I18N.t('to',' 到 ') + max, {icon: 5, time: 1800});
+            return null;
+        }
+        return value;
+    }
+
+    function submitModulation() {
+        postDebug("debugtest/modulation", {code: $("#modulationCode").val()});
+    }
+
+    function submitTestSignal() {
+        postDebug("debugtest/testSignal", {code: $("#testSignalCode").val()});
+    }
+
+    function submitNetworkTest() {
+        postDebug("debugtest/networkTest", {code: $("#networkTestCode").val()});
+    }
+
+    function submitLoopback() {
+        postDebug("debugtest/loopback", {code: $("#loopbackCode").val()});
+    }
+
+    function submitAttenuation() {
+        var value = readNumber("#attenuationValue", I18N.t('transmission_attenuation_coefficient','发射衰减系数'), 1, 32767);
+        if (value === null) {
+            return;
+        }
+        postDebug("debugtest/attenuation", {value: value});
+    }
+</script>
+</body>
+</html>

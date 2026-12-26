@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta http-equiv="refresh" content="1">
+    <title>{{i18n "amp_waiting_title"}}</title>
+    <style>
+        html, body { height: 100%; margin: 0; }
+        body {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #f5f5f5;
+            color: #333;
+            font-family: "Microsoft YaHei", Arial, sans-serif;
+        }
+        .amp-waiting {
+            width: min(560px, calc(100% - 48px));
+            padding: 36px 32px;
+            box-sizing: border-box;
+            border-radius: 8px;
+            background: #fff;
+            box-shadow: 0 2px 14px rgba(0, 0, 0, .08);
+            text-align: center;
+        }
+        .amp-waiting h1 { margin: 0 0 16px; font-size: 24px; }
+        .amp-waiting p { margin: 12px 0; line-height: 1.7; color: #666; }
+        .amp-waiting a { color: #337ab7; text-decoration: none; }
+    </style>
+</head>
+<body>
+<main class="amp-waiting">
+    <h1>{{i18n "amp_waiting_title"}}</h1>
+    <p>{{i18n "amp_waiting_body"}}</p>
+    <p><a href="/logout">{{i18n "exit_system"}}</a></p>
+</main>
+</body>
+</html>

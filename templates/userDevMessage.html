@@ -1,0 +1,1360 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="utf-8">
+    <title>{{i18n "normal_user_information_home_page"}}</title>
+    <link href="assets/css/bootstrap.min.css" rel="stylesheet"/>
+    <link rel="stylesheet" href="assets/css/ace.min.css"/>
+    <link rel="stylesheet" href="assets/css/font-awesome.min.css"/>
+    <link rel="stylesheet" href="/css/style.css"/>
+    <link rel="stylesheet" href="/css/theme-sky.css"/>
+    <script>window.I18N=window.I18N||{dict:{},t:function(k,f){return f||k;}};</script>
+	<script src="/i18n/messages.js"></script>
+	<script src="/js/i18n-switch.js"></script>
+	<script src="/js/jquery-1.9.1.min.js"></script>
+    <script src="assets/js/bootstrap.min.js"></script>
+    <script src="assets/layer/layer.js" type="text/javascript"></script>
+    <style>
+        html,
+        body {
+            height: 100%;
+        }
+
+        body {
+            background: transparent;
+            color: #dbe9ff;
+            font-size: 12px;
+            line-height: 1.35;
+        }
+
+        .page-content.user-home-page {
+            padding: 8px 8px 10px;
+        }
+
+        .user-home-page .row {
+            margin-left: -5px;
+            margin-right: -5px;
+        }
+
+        .user-home-page [class*="col-"] {
+            padding-left: 5px;
+            padding-right: 5px;
+        }
+
+        .summary-card,
+        .setting-card {
+            background: rgba(6, 27, 56, 0.82);
+            border: 1px solid rgba(83, 160, 255, 0.28);
+            border-radius: 8px;
+            box-shadow: 0 8px 18px rgba(0, 0, 0, 0.16);
+            margin-bottom: 10px;
+            overflow: hidden;
+        }
+
+        .summary-card .card-title,
+        .setting-card .card-title {
+            background: linear-gradient(90deg, rgba(16, 92, 169, 0.9), rgba(17, 48, 97, 0.65));
+            color: #fff;
+            font-size: 13px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            padding: 8px 12px;
+            line-height: 1.2;
+        }
+
+        .card-body-inner {
+            padding: 8px 10px 10px;
+        }
+
+        /* 压缩卡片底部高度（站点信息、通信参数设置），从底部往上收 */
+        .card-body-inner.compact-body {
+            padding-bottom: 8px;
+        }
+
+        .card-body-inner.compact-body .user-table > tbody > tr:last-child > td {
+            padding-bottom: 4px;
+        }
+
+        .card-body-inner.compact-body .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group.inline-fields {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .form-group.inline-fields > label {
+            flex: 0 0 auto;
+            margin-bottom: 0;
+            min-width: 32px;
+        }
+
+        .form-group.inline-fields > select.form-control {
+            flex: 1 1 auto;
+            width: auto;
+            min-width: 64px;
+        }
+
+        .form-group.inline-fields > .setting-actions {
+            flex: 0 0 auto;
+            margin-bottom: 0;
+        }
+
+        .form-group.inline-fields > .setting-actions .btn {
+            white-space: normal;
+            word-break: break-word;
+            margin: 0;
+        }
+
+        .table.user-table {
+            color: #dbe9ff;
+            margin-bottom: 0;
+            font-size: 12px;
+            table-layout: fixed;
+        }
+
+        .table.user-table > thead > tr > th,
+        .table.user-table > tbody > tr > td {
+            border-color: rgba(120, 173, 255, 0.18);
+            vertical-align: middle;
+            padding: 5px 8px;
+            line-height: 1.25;
+            word-break: break-all;
+        }
+
+        .table.user-table > thead > tr > th {
+            background: rgba(12, 47, 95, 0.45);
+            color: #9fd0ff;
+            font-size: 12px;
+        }
+
+        .status-tag {
+            display: inline-block;
+            min-width: 72px;
+            padding: 2px 8px;
+            border-radius: 999px;
+            background: rgba(99, 175, 255, 0.12);
+            border: 1px solid rgba(99, 175, 255, 0.26);
+            color: #e7f2ff;
+            text-align: center;
+            font-size: 11px;
+            line-height: 1.25;
+        }
+
+        .led-light {
+            display: inline-block;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background-color: #555;
+            box-shadow: 0 0 4px rgba(0,0,0,0.3);
+            vertical-align: middle;
+        }
+        .led-green  { background-color: #4caf50; box-shadow: 0 0 8px rgba(76,175,80,0.7); }
+        .led-red    { background-color: #f44336; box-shadow: 0 0 8px rgba(244,67,54,0.7); }
+        .led-yellow { background-color: #ffeb3b; box-shadow: 0 0 8px rgba(255,235,59,0.7); }
+        .led-blue   { background-color: #2196f3; box-shadow: 0 0 8px rgba(33,150,243,0.7); }
+        .led-cyan   { background-color: #00bcd4; box-shadow: 0 0 8px rgba(0,188,212,0.7); }
+        .led-off    { background-color: #555;    box-shadow: none; }
+        @keyframes led-blinking {
+            0%, 49%   { opacity: 1; }
+            50%, 100% { opacity: 0.15; }
+        }
+        @keyframes led-breathing {
+            0%, 100% { opacity: 0.35; }
+            50%      { opacity: 1; }
+        }
+        .led-blinking { animation: led-blinking 0.9s linear infinite; }
+        .led-breathing { animation: led-breathing 1.4s ease-in-out infinite; }
+        @media (prefers-reduced-motion: reduce) {
+            .led-blinking, .led-breathing { animation: none; }
+        }
+
+        .setting-note {
+            color: #8ab7e2;
+            font-size: 11px;
+            line-height: 1.4;
+            margin-bottom: 6px;
+        }
+
+        .setting-actions {
+            margin-top: 6px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .setting-actions .btn {
+            min-width: 150px;
+            padding: 4px 10px;
+            font-size: 12px;
+            line-height: 1.25;
+            /* 英文按钮文案较长，允许折行，避免文字溢出按钮边界 */
+            white-space: normal;
+            word-break: break-word;
+            flex: 1 1 auto;
+        }
+
+        .mode-panel {
+            display: none;
+            margin-top: 8px;
+            padding: 8px 10px;
+            border-radius: 8px;
+            background: rgba(4, 18, 40, 0.58);
+            border: 1px dashed rgba(114, 180, 255, 0.25);
+        }
+
+        .mode-panel.active {
+            min-height: 110px;
+            display: block;
+        }
+
+        .mode-btn-group {
+            display: flex !important;
+            flex-direction: row !important;
+            /* 英文文案比中文长：允许按钮换行排列，避免被压缩到文字溢出按钮 */
+            flex-wrap: wrap !important;
+            gap: 4px;
+            margin-top: 2px;
+        }
+
+        .mode-btn-group .btn-mode {
+            flex: 1 1 auto !important;
+            min-width: 62px !important;
+            text-align: center;
+            white-space: normal;
+            line-height: 1.2;
+            color: #15a6ff !important;
+            background: rgba(99, 175, 255, 0.12) !important;
+            border: 1px solid rgba(99, 175, 255, 0.26) !important;
+            border-radius: 999px !important;
+            padding: 6px 8px;
+            font-size: 11px !important;
+            font-weight: 400 !important;
+            box-shadow: none !important;
+            transition: border-color .15s ease, background .15s ease, color .15s ease;
+        }
+
+        .mode-btn-group .btn-mode:hover {
+            border-color: rgba(99, 175, 255, 0.55) !important;
+            background: rgba(99, 175, 255, 0.24) !important;
+            transform: none !important;
+        }
+
+        .mode-btn-group .btn-mode.mode-active {
+            color: #fff !important;
+            background: linear-gradient(135deg, #81c5ff, #3b94ec) !important;
+            border-color: #2f86d8 !important;
+            box-shadow: 0 2px 8px rgba(47, 134, 216, 0.4) !important;
+        }
+
+        .current-value {
+            margin-top: 6px;
+            font-size: 12px;
+            color: #8ab7e2;
+        }
+
+        .current-value span {
+            color: #9fd0ff;
+            font-weight: 600;
+        }
+
+        .mode-panel h5 {
+            margin: 0 0 6px;
+            font-size: 12px;
+            font-weight: 600;
+            color:  #3c638e;
+        }
+
+        .form-group {
+            margin-bottom: 8px;
+        }
+
+        label {
+            display: inline-block;
+            margin-bottom: 4px;
+            font-size: 12px;
+            color: #cfe5ff;
+            font-weight: 600;
+        }
+
+        .form-control {
+            height: 30px;
+            padding: 4px 8px;
+            font-size: 12px;
+            line-height: 1.25;
+            border-radius: 4px;
+        }
+
+        .help-block {
+            color: #8ab7e2;
+            font-size: 11px;
+            line-height: 1.35;
+            margin-top: 4px;
+        }
+
+        .readonly-text {
+            color: #ffd890;
+            font-size: 11px;
+            line-height: 1.35;
+        }
+
+        hr {
+            margin: 8px 0;
+            border-top-color: rgba(120, 173, 255, 0.18);
+        }
+
+        .compact-table td:first-child,
+        .compact-table th:first-child {
+            /* 英文标签（如 Global silent radiation）比中文长，允许折行以免撑破单元格 */
+            white-space: normal;
+            word-break: break-word;
+        }
+
+        .module-open-btn {
+            min-width: 160px;
+            padding: 4px 10px;
+            font-size: 12px;
+            line-height: 1.3;
+            white-space: nowrap;
+        }
+
+        .module-status-modal .modal-dialog {
+            width: 82%;
+            max-width: 880px;
+            margin: 36px auto;
+        }
+
+        .module-status-modal .modal-content {
+            background: rgba(8, 28, 57, 0.98);
+            border: 1px solid rgba(83, 160, 255, 0.28);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.32);
+            color: #dbe9ff;
+        }
+
+        .module-status-modal .modal-header {
+            border-radius: 12px 12px 0 0;
+            padding: 10px 14px;
+            border-bottom: 1px solid rgba(120, 173, 255, 0.18);
+            background: linear-gradient(90deg, rgba(16, 92, 169, 0.9), rgba(17, 48, 97, 0.65));
+        }
+
+        .module-status-modal .modal-title {
+            font-size: 13px;
+            font-weight: 600;
+            color: #fff;
+        }
+
+        .module-status-modal .close {
+            color: #fff;
+            opacity: 0.85;
+            text-shadow: none;
+        }
+
+        .module-status-modal .modal-body {
+            padding: 10px 12px 12px;
+        }
+
+        /* 模块温度/电压/电流超出阈值时整格变红加粗，回落至范围内后自动还原（深色弹窗用亮红） */
+        .module-status-modal .user-table td.metric-alarm,
+        .module-status-modal .user-table td.metric-alarm span {
+            color: #ff5a5a !important;
+            font-weight: 700;
+        }
+
+        .module-status-modal .threshold-hint {
+            margin: 8px 0 0;
+            font-size: 12px;
+            color: #7f93b3;
+        }
+
+        @media (min-width: 768px) {
+            .main-grid {
+                display: flex;
+                flex-wrap: wrap;
+            }
+
+            .main-grid > [class*="col-"] {
+                display: flex;
+                flex-direction: column;
+            }
+
+            .main-grid .summary-card {
+                display: flex;
+                flex-direction: column;
+                width: 100%;
+            }
+
+            .main-grid .summary-card .card-body-inner {
+                flex: 1;
+                display: flex;
+            }
+
+            .main-grid .table.user-table {
+                width: 100%;
+                height: 100%;
+            }
+
+            .main-grid .table.user-table > tbody > tr > td {
+                padding-top: 8px;
+                padding-bottom: 8px;
+            }
+
+            .main-grid .status-tag {
+                padding-top: 4px;
+                padding-bottom: 4px;
+                min-width: 80px;
+            }
+        }
+
+        @media (min-width: 1200px) {
+            .main-grid {
+                display: flex;
+                flex-wrap: wrap;
+            }
+
+            .main-grid > [class*="col-"] {
+                display: flex;
+                flex-direction: column;
+            }
+
+            .main-grid .setting-card {
+                display: flex;
+                flex-direction: column;
+                width: 100%;
+            }
+
+            .main-grid .setting-card .card-body-inner {
+                flex: 1;
+            }
+        }
+
+        @media (max-width: 991px) {
+            .page-content.user-home-page {
+                padding: 8px 6px 10px;
+            }
+
+            .user-home-page .row {
+                margin-left: -4px;
+                margin-right: -4px;
+            }
+
+            .user-home-page [class*="col-"] {
+                padding-left: 4px;
+                padding-right: 4px;
+            }
+
+            .module-status-modal .modal-dialog {
+                width: auto;
+                margin: 10px;
+            }
+        }
+
+        /* 拓扑与链路概况（合并自链路质量页，沿用原卡片风格） */
+        .topology-stage {
+            min-height: 300px;
+            border-radius: 8px;
+            background: radial-gradient(circle at top, rgba(37, 86, 151, 0.15), rgba(6, 18, 38, 0.92));
+            border: 1px solid rgba(85, 150, 235, 0.18);
+            overflow: hidden;
+        }
+
+        .topology-stage svg {
+            width: 100%;
+            height: 300px;
+            display: block;
+        }
+
+        .legend-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            margin-top: 10px;
+        }
+
+        .legend-item {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            color: #8ab7e2;
+            font-size: 12px;
+        }
+
+        .legend-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            display: inline-block;
+        }
+
+        .legend-dot.current { background: #1ee3ff; }
+        .legend-dot.linked { background: #4f8bff; }
+
+        .summary-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .summary-item {
+            flex: 1 1 0;
+            min-width: 110px;
+            padding: 10px 12px;
+            border-radius: 8px;
+            background: rgba(10, 34, 67, 0.78);
+            border: 1px solid rgba(103, 173, 255, 0.22);
+        }
+
+        .summary-label {
+            display: block;
+            color: #8ab7e2;
+            font-size: 12px;
+            letter-spacing: 0.5px;
+        }
+
+        .summary-value {
+            display: block;
+            margin-top: 6px;
+            color: #ffffff;
+            font-size: 18px;
+            font-weight: 600;
+        }
+
+        .config-note {
+            color: #8ab7e2;
+            font-size: 12px;
+            margin: 10px 0 0;
+        }
+
+        .last-query {
+            margin-top: 10px;
+            padding: 8px 12px;
+            border-radius: 8px;
+            background: rgba(7, 23, 48, 0.65);
+            border: 1px dashed rgba(117, 176, 255, 0.26);
+            color: #9fd0ff;
+            font-size: 12px;
+        }
+
+        .status-pill {
+            display: inline-block;
+            padding: 3px 10px;
+            border-radius: 999px;
+            background: rgba(30, 146, 255, 0.15);
+            color: #9fd0ff;
+            font-size: 12px;
+        }
+
+        .btn-query { min-width: 92px; }
+
+        .adjacency-table {
+            margin-bottom: 0;
+            color: #dbe9ff;
+        }
+
+        .adjacency-table thead th {
+            background: rgba(11, 40, 79, 0.95);
+            color: #9fd0ff;
+            border-bottom: 1px solid rgba(83, 160, 255, 0.24);
+            font-weight: 600;
+            text-align: left;
+        }
+
+        .adjacency-table tbody td {
+            border-top: 1px solid rgba(83, 160, 255, 0.12);
+            vertical-align: middle;
+        }
+
+        .empty-state {
+            text-align: center;
+            color: #7ea4cc;
+            padding: 24px 12px;
+        }
+
+        .adjacency-modal .modal-dialog { width: 86%; max-width: 720px; margin: 36px auto; }
+        .adjacency-modal .modal-content {
+            border: 1px solid rgba(83, 160, 255, 0.28);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.32);
+            color: #dbe9ff;
+        }
+        .adjacency-modal .modal-header {
+            border-radius: 11px 11px 0px 0px !important;
+            padding: 10px 14px;
+            border-bottom: 1px solid rgba(120, 173, 255, 0.18);
+            background: linear-gradient(90deg, rgba(15, 134, 255, 0.8), rgba(17, 48, 97, 0.65));
+        }
+        .adjacency-modal .modal-title { font-size: 13px; font-weight: 600; color: #fff; }
+        .adjacency-modal .close { color: #fff; opacity: 0.85; text-shadow: none; }
+        .adjacency-modal .modal-body { padding: 10px 12px 12px; }
+
+        /* 拓扑图弹窗：拓扑图从首页中列移出，改为按需打开，避免英文文案下首页被挤压 */
+        .topology-modal .modal-dialog { width: 880px; max-width: 94%; margin: 40px auto; }
+        .topology-modal .modal-content {
+            border: 1px solid rgba(83, 160, 255, 0.28);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.32);
+            color: #dbe9ff;
+        }
+        .topology-modal .modal-header {
+            border-radius: 11px 11px 0px 0px !important;
+            padding: 10px 14px;
+            border-bottom: 1px solid rgba(120, 173, 255, 0.18);
+            background: linear-gradient(90deg, rgba(15, 134, 255, 0.8), rgba(17, 48, 97, 0.65));
+        }
+        .topology-modal .modal-title { font-size: 13px; font-weight: 600; color: #fff; }
+        .topology-modal .close { color: #fff; opacity: 0.85; text-shadow: none; }
+        .topology-modal .modal-body { padding: 10px 12px 12px; }
+        .topology-modal .topology-stage { min-height: 440px; }
+        .topology-modal .topology-stage svg { height: 440px; }
+
+        @media (min-width: 768px) {
+            .main-grid .setting-card {
+                display: flex;
+                flex-direction: column;
+                width: 100%;
+            }
+            .main-grid .setting-card .card-body-inner { flex: 1; }
+        }
+
+        @media (min-width: 1200px) {
+            .main-grid .topology-card .card-body-inner {
+                display: flex;
+                flex-direction: column;
+            }
+            .main-grid .topology-stage {
+                flex: 1;
+                min-height: 317px;
+            }
+        }
+
+        /* 左中右三块独立竖向列：列等高、内部卡片贴顶堆叠 */
+        .main-grid { align-items: stretch; }
+        .col-stack { display: flex; flex-direction: column; gap: 16px; }
+    </style>
+</head>
+<body>
+<div id="head" title="{{.head}}"></div>
+<div id="snapshotMeta" data-url="/userDevMessage/snapshot" style="display:none;"></div>
+<div class="page-content clearfix user-home-page">
+
+    <div class="row main-grid">
+        <!-- 左块：设备状态（上） + 工作模式（下） -->
+        <div class="col-sm-12 col-lg-4 col-stack">
+            <div class="summary-card">
+                <div class="card-title">{{i18n "device_status"}}</div>
+                <div class="card-body-inner">
+                    <table class="table table-bordered table-striped user-table compact-table">
+                        <tbody>
+                        <tr>
+                            <td width="35%">{{i18n "synchronization_indicator"}}</td>
+                            <td><span class="led-light led-{{.syncSignalColor}}{{if .syncSignalAnimation}} led-{{.syncSignalAnimation}}{{end}}" id="syncSignalLight" title="{{.syncSignalLabel}}" role="img" aria-label="{{.syncSignalLabel}}"></span></td>
+                        </tr>
+                        <tr>
+                            <td>{{i18n "signal_indicator"}}</td>
+                            <td><span class="led-light led-{{.linkQualityColor}}" id="linkQualityLight" title="{{.linkQualityLabel}}" role="img" aria-label="{{.linkQualityLabel}}"></span></td>
+                        </tr>
+                        <tr>
+                            <td>{{i18n "fault_indicator"}}</td>
+                            <td><span class="led-light led-{{.faultSignalColor}}" id="faultSignalLight" title="{{.faultSignalLabel}}" role="img" aria-label="{{.faultSignalLabel}}"></span></td>
+                        </tr>
+                        <tr>
+                            <td>{{i18n "silent_indicator"}}</td>
+                            <td><span class="led-light led-{{.silentColor}}" id="silentLight" title="{{.silentLabel}}" role="img" aria-label="{{.silentLabel}}"></span></td>
+                        </tr>
+                        <tr id="globalSilentRow" style="{{if not .isMainStation}}display:none;{{end}}">
+                            <td>{{i18n "global_silent_radiation"}}</td>
+                            <td><span class="led-light led-{{.globalSilentColor}}" id="globalSilentLight" title="{{.globalSilentLabel}}" role="img" aria-label="{{.globalSilentLabel}}"></span></td>
+                        </tr>
+                        <tr>
+                            <td>{{i18n "restore_factory_settings"}}</td>
+                            <td>
+                                <button type="button" class="btn btn-danger btn-xs" onclick="submitFactoryReset()">{{i18n "restore_factory_settings"}}</button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>{{i18n "module_status"}}</td>
+                            <td>
+                                <button type="button" class="btn btn-info module-open-btn" data-toggle="modal" data-target="#moduleStatusModal">{{i18n "module_status"}}</button>
+                            </td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <div class="setting-card">
+                <div class="card-title">{{i18n "operating_mode_and_operating_frequency_set"}}</div>
+                <div class="card-body-inner">
+                    <div class="row">
+                        <div class="col-sm-4-1">
+                            <div class="form-group">
+                                <label>{{i18n "operating_mode"}}</label>
+                                <div class="mode-btn-group" id="workModeBtnGroup" role="group" aria-label="工作模式">
+                                    <button style="min-width: 224.06px !important" type="button" class="btn btn-mode{{if eq .selectedWorkModeCode 0}} mode-active{{end}}" data-mode="0" onclick="selectWorkMode('0', true)">{{i18n "fixed_frequency"}}</button>
+                                    <button style="min-width: 224.06px !important" type="button" class="btn btn-mode{{if eq .selectedWorkModeCode 2}} mode-active{{end}}" data-mode="2" onclick="selectWorkMode('2', true)">{{i18n "adaptive_frequency_hopping"}}</button>
+                                    <button style="min-width: 224.06px !important" type="button" class="btn btn-mode{{if eq .selectedWorkModeCode 3}} mode-active{{end}}" data-mode="3" onclick="selectWorkMode('3', true)">{{i18n "non_adaptive_frequency_hopping"}}</button>
+                                    <button style="min-width: 224.06px !important" type="button" class="btn btn-mode{{if eq .selectedWorkModeCode 1}} mode-active{{end}}" data-mode="1" onclick="selectWorkMode('1', true)">{{i18n "adaptive_frequency_selection"}}</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="fixed-panel" class="mode-panel">
+                        <h5>{{i18n "fixed_frequency_mode"}}</h5>
+                        <div class="row">
+                            <div class="col-sm-6">
+                                <div class="form-group">
+                                    <label for="fixedFrequency">{{i18n "fixed_operating_frequency_mhz"}}</label>
+                                    <input type="number" class="form-control" id="fixedFrequency"
+                                           value="{{.fixedFrequencyValue}}" min="470" max="798">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="setting-actions">
+                            <button type="button" class="btn btn-primary" onclick="submitFixedFrequency()">{{i18n "transmission_fixed_frequency_setting"}}</button>
+                        </div>
+                    </div>
+
+                    <div id="adaptive-hop-panel" class="mode-panel">
+                        <h5>{{i18n "adaptive_frequency_hopping_mode"}}</h5>
+                        <div class="row">
+                            <div class="col-sm-6">
+                                <div class="form-group">
+                                    <label for="adaHopMin">{{i18n "start_frequency_mhz"}}</label>
+                                    <input type="number" class="form-control" id="adaHopMin"
+                                           value="{{.adaHopMinValue}}" min="470" max="798">
+                                </div>
+                            </div>
+                            <div class="col-sm-6">
+                                <div class="form-group">
+                                    <label for="adaHopMax">{{i18n "end_frequency_mhz"}}</label>
+                                    <input type="number" class="form-control" id="adaHopMax"
+                                           value="{{.adaHopMaxValue}}" min="470" max="798">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="setting-actions">
+                            <button type="button" class="btn btn-primary" onclick="submitAdaptiveHop()">{{i18n "transmission_frequency_hopping_range_setti"}}</button>
+                        </div>
+                    </div>
+
+                    <div id="non-adaptive-panel" class="mode-panel">
+                        <h5>{{i18n "non_adaptive_frequency_hopping_mode"}}</h5>
+                        <div class="row">
+                            <div class="col-sm-6">
+                                <div class="form-group">
+                                    <label for="notAdaHopTable">{{i18n "current_frequency_table_no"}}</label>
+                                    <select class="form-control" id="notAdaHopTable"></select>
+                                    <span id="notAdaHopPointCount" class="help-block"></span>
+                                </div>
+                            </div>
+                            <div class="col-sm-6">
+                                <div class="setting-actions">
+                                    <button type="button" class="btn btn-primary" id="submitNonAdaptiveHopBtn" onclick="submitNonAdaptiveHop()">{{i18n "transmission_frequency_table_setting"}}</button>
+                                    <button type="button" class="btn btn-default" onclick="openFreqTableEditor()">{{i18n "frequency_table_editing"}}</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="adaptive-select-panel" class="mode-panel">
+                        <h5>{{i18n "adaptive_frequency_selection_mode"}}</h5>
+                        <p class="readonly-text">{{i18n "in_this_mode_the_user_page_only_displays_t"}}</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 中块：站点信息（上） + 通信参数设置（下），拓扑图已改为弹窗 -->
+        <div class="col-sm-12 col-lg-4 col-stack">
+            <div class="summary-card">
+                <div class="card-title">{{i18n "site_information"}}</div>
+                <div class="card-body-inner compact-body">
+                    <table class="table table-bordered table-striped user-table compact-table">
+                        <tbody>
+                        <tr>
+                            <td width="35%">{{i18n "master_slave_station"}}</td>
+                            <td id="siteRoleLabel">{{.siteRoleLabel}}</td>
+                        </tr>
+                        <tr>
+                            <td>{{i18n "node_name"}}</td>
+                            <td id="nodeNameLabel">{{.nodeNameLabel}}</td>
+                        </tr>
+                        <tr>
+                            <td>{{i18n "node_type"}}</td>
+                            <td id="nodeTypeLabel">{{.nodeTypeLabel}}</td>
+                        </tr>
+                        <tr>
+                            <td>{{i18n "device_ip"}}</td>
+                            <td id="deviceIp">{{.deviceIp}}</td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <div class="setting-card">
+                <div class="card-title">{{i18n "communication_parameter_settings"}}</div>
+                <div class="card-body-inner compact-body">
+                    <div class="form-group" style="min-height: 46px;">
+                        <label>{{i18n "bandwidth_setting"}}</label>
+                        <div class="mode-btn-group" id="bandwidthChips">
+                            <button style="min-width: 300px !important"  type="button" class="btn btn-mode{{if eq .selectedBandwidthCode 2}} mode-active{{end}}" data-code="2" onclick="submitBandwidth('2')">5M</button>
+                            <button style="min-width: 300px !important"  type="button" class="btn btn-mode{{if eq .selectedBandwidthCode 1}} mode-active{{end}}" data-code="1" onclick="submitBandwidth('1')">10M</button>
+                            <button style="min-width: 300px !important"  type="button" class="btn btn-mode{{if eq .selectedBandwidthCode 0}} mode-active{{end}}" data-code="0" onclick="submitBandwidth('0')">20M</button>
+                        </div>
+                    </div>
+
+                    <div class="form-group" style="min-height: 46px;">
+                        <label>{{i18n "power_amplifier_setting"}}</label>
+                        <div class="mode-btn-group" id="powerChips">
+                            <button style="min-width: 300px !important" type="button" class="btn btn-mode{{if eq .selectedPowerCode 1}} mode-active{{end}}" data-code="1" onclick="submitPower('1')">{{i18n "high"}}</button>
+                            <button style="min-width: 300px !important" type="button" class="btn btn-mode{{if eq .selectedPowerCode 2}} mode-active{{end}}" data-code="2" onclick="submitPower('2')">{{i18n "medium"}}</button>
+                            <button style="min-width: 300px !important" type="button" class="btn btn-mode{{if eq .selectedPowerCode 3}} mode-active{{end}}" data-code="3" onclick="submitPower('3')">{{i18n "low"}}</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 右块：加密方式 / 全局静默（上） + 链路概况（下，含拓扑图入口） -->
+        <div class="col-sm-12 col-lg-4 col-stack">
+            <div class="setting-card">
+                <div class="card-title">{{i18n "encryption_method_global_silent_radiation"}}</div>
+                <div class="card-body-inner">
+                    <div class="form-group">
+                        <label for="encryptionMode">{{i18n "encryption_method"}}</label>
+                        <select class="form-control" id="encryptionMode">
+                            <option value="0" {{if eq .selectedEncryptionCode 0}}selected{{end}}>{{i18n "no_encryption"}}</option>
+                            <option value="1" {{if eq .selectedEncryptionCode 1}}selected{{end}}>DES</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="encryptionPassword">{{i18n "encryption_password_data_code"}}</label>
+                        <input type="text" class="form-control" id="encryptionPassword" maxlength="16" pattern="[0-9A-Fa-f]{16}" autocomplete="off" spellcheck="false"
+                               value="{{.encryptionPasswordValue}}" placeholder="{{i18n "encryption_password_data_code_must_be_betw"}}">
+                    </div>
+                    <div class="setting-actions">
+                        <button type="button" class="btn btn-success" onclick="submitEncryption()">{{i18n "transmission_encryption_setting"}}</button>
+                    </div>
+
+                    <hr>
+
+                    <div id="globalSilentSettingSection" style="{{if not .isMainStation}}display:none;{{end}}">
+                        <div class="form-group">
+                            <label>{{i18n "global_silent_radiation"}}</label>
+                            <div class="mode-btn-group" id="globalSilentChips">
+                                <button style="min-width: 224.06px !important" type="button" class="btn btn-mode{{if eq .selectedGlobalSilentCode 1}} mode-active{{end}}" data-code="1" onclick="submitGlobalSilent('1')">{{i18n "wake_up"}}</button>
+                                <button style="min-width: 224.06px !important" type="button" class="btn btn-mode{{if eq .selectedGlobalSilentCode 2}} mode-active{{end}}" data-code="2" onclick="submitGlobalSilent('2')">{{i18n "silent"}}</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="globalSilentReadonly" class="readonly-text" style="{{if .isMainStation}}display:none;{{end}}">{{i18n "the_current_device_is_a_slave_station_glob"}}</div>
+                </div>
+            </div>
+            <div class="setting-card overview-card">
+                <div class="card-title">{{i18n "link_overview_2"}}</div>
+                <div class="card-body-inner">
+                    <div class="summary-grid">
+                        <div class="summary-item">
+                            <span class="summary-label">{{i18n "number_of_online_nodes"}}</span>
+                            <span class="summary-value" id="onlineNodeCount">{{.onlineNodeCount}}</span>
+                        </div>
+                        <div class="summary-item">
+                            <span class="summary-label">{{i18n "current_node"}}</span>
+                            <span class="summary-value" id="currentNode">{{if ge .currentNodeId 0}}{{i18n "node"}}{{.currentNodeId}}{{else}}{{i18n "not_configured"}}{{end}}</span>
+                        </div>
+                        <div class="summary-item">
+                            <span class="summary-label">{{i18n "identified_link"}}</span>
+                            <span class="summary-value" id="connectionCount">{{.connectionCount}}</span>
+                        </div>
+                        <div class="summary-item">
+                            <span class="summary-label">{{i18n "global_link_quality"}}</span>
+                            <span class="led-light led-{{.linkQualityColor}}" id="overviewLinkQualityLight" title="{{.linkQualityLabel}}" role="img" aria-label="{{.linkQualityLabel}}" style="width:20px;height:20px;"></span>
+                        </div>
+                    </div>
+                    <p class="config-note" id="topologyHint">{{.topologyHint}}</p>
+                    <div class="last-query" id="lastQueryStatus">{{i18n "latest_query_none"}}</div>
+
+                    <div class="setting-actions">
+                        <button style="min-width: 300.06px !important" type="button" class="btn btn-primary btn-sm" data-toggle="modal" data-target="#topologyModal">{{i18n "view_topology_diagram"}}</button>
+                        <button style="min-width: 300.06px !important" type="button" class="btn btn-info btn-sm" onclick="openAdjacencyModal(null)">{{i18n "view_adjacency"}}</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade module-status-modal" id="moduleStatusModal" tabindex="-1" role="dialog" aria-labelledby="moduleStatusModalLabel">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" aria-label="关闭">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+                <h4 class="modal-title" id="moduleStatusModalLabel">{{i18n "module_status_temperature_power_current"}}</h4>
+            </div>
+            <div class="modal-body">
+                <table class="table table-bordered table-striped user-table compact-table">
+                    <thead>
+                    <tr>
+                        <th width="18%">{{i18n "module"}}</th>
+                        <th width="22%">{{i18n "status"}}</th>
+                        <th width="20%">{{i18n "temperature"}}</th>
+                        <th width="20%">{{i18n "power_supply"}}</th>
+                        <th width="20%">{{i18n "current"}}</th>
+                    </tr>
+                    </thead>
+                    <tbody id="moduleMetricsBody">
+                    {{range .moduleMetrics}}
+                    <tr>
+                        <td>{{.name}}</td>
+                        <td><span class="led-light led-{{.statusColor}}" title="{{.status}}" role="img" aria-label="{{.status}}"></span></td>
+                        <td class="{{if .temperatureAlarm}}metric-alarm{{end}}"
+                            title="{{if .temperatureAlarm}}{{i18n "out_of_threshold_range"}}{{.temperatureRange}}){{else}}{{i18n "threshold_range"}}{{.temperatureRange}}{{end}}">{{.temperature}}</td>
+                        <td class="{{if .voltageAlarm}}metric-alarm{{end}}"
+                            title="{{if .voltageAlarm}}{{i18n "out_of_threshold_range"}}{{.voltageRange}}){{else}}{{i18n "threshold_range"}}{{.voltageRange}}{{end}}">{{.voltage}}</td>
+                        <td class="{{if .currentAlarm}}metric-alarm{{end}}"
+                            title="{{if .currentAlarm}}{{i18n "out_of_threshold_range"}}{{.currentRange}}){{else}}{{i18n "threshold_range"}}{{.currentRange}}{{end}}">{{.current}}</td>
+                    </tr>
+                    {{end}}
+                    </tbody>
+                </table>
+                <p class="threshold-hint">{{i18n "threshold_configuration_data_threshold_jso"}}</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade adjacency-modal" id="adjacencyModal" tabindex="-1" role="dialog" aria-labelledby="adjacencyModalLabel">
+    <!-- 邻接表由 4 列扩为 6 列（新增双向信噪比），默认 600px 会挤压，故加宽弹窗 -->
+    <div class="modal-dialog" role="document" style="width:760px;max-width:94%;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" aria-label="关闭">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+                <h4 class="modal-title" id="adjacencyModalLabel">{{i18n "adjacency_snr"}}</h4>
+            </div>
+            <div class="modal-body">
+                <div class="table-responsive">
+                    <table class="table adjacency-table">
+                        <thead>
+                        <tr>
+                            <th>{{i18n "start_node"}}</th>
+                            <th>{{i18n "end_node"}}</th>
+                            <th>{{i18n "connection_status"}}</th>
+                            <th>{{i18n "start_to_end"}}</th>
+                            <th>{{i18n "end_to_start"}}</th>
+                            <th>{{i18n "operation"}}</th>
+                        </tr>
+                        </thead>
+                        <tbody id="adjacencyModalBody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade topology-modal" id="topologyModal" tabindex="-1" role="dialog" aria-labelledby="topologyModalLabel">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" aria-label="关闭">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+                <h4 class="modal-title" id="topologyModalLabel">{{i18n "topology_diagram"}}</h4>
+            </div>
+            <div class="modal-body">
+                <div class="topology-stage">
+                    <svg id="topologySvg" viewBox="0 0 760 440" preserveAspectRatio="xMidYMid meet"></svg>
+                </div>
+                <div class="legend-row">
+                    <span class="legend-item"><span class="legend-dot current"></span><span>{{i18n "current_node"}}</span></span>
+                    <span class="legend-item"><span class="legend-dot linked"></span><span>{{i18n "identified_link_node"}}</span></span>
+                    <span class="legend-item"><span class="legend-dot linked"></span><span>{{i18n "click_a_node_to_view_its_adjacency"}}</span></span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+    <!-- 频表编辑弹窗（隐藏块，由 layer 打开） -->
+    <div id="freqTableModal" style="display:none; padding:16px;">
+        <div id="freqTableListArea">
+            <div style="margin-bottom:10px;">
+                <button type="button" class="btn btn-primary btn-sm" onclick="openFreqTableEdit(null)">{{i18n "add_frequency_table"}}</button>
+            </div>
+            <table class="table table-bordered table-hover table-sm" id="freqTableList" style="margin-bottom:0;">
+                <thead>
+                    <tr><th style="width:120px;">{{i18n "frequency_table_no_2"}}</th><th style="width:120px;">{{i18n "total_frequency_dots"}}</th><th>{{i18n "operation"}}</th></tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+        </div>
+        <div id="freqTableEditArea" style="display:none;">
+        <div class="form-group">
+            <label>{{i18n "frequency_table_no_auto_assigned"}}</label>
+            <input type="number" class="form-control" id="ftTableId" min="0" max="99" style="width:160px;">
+        </div>
+            <div style="display:flex; gap:8px; font-weight:bold; margin-bottom:6px;">
+                <span style="flex:1;">{{i18n "frequency_dot_no_0_511"}}</span>
+                <span style="flex:1;">{{i18n "frequency_mhz_470_790"}}</span>
+                <span style="width:60px;"></span>
+            </div>
+            <div id="freqPointRows"></div>
+            <!-- 批量添加频点区域 -->
+            <div style="display:flex; gap:8px; align-items:flex-end; margin:10px 0 6px; padding:8px; border:1px dashed #ccc; border-radius:4px;">
+                <div style="flex:1;">
+                    <label style="display:block; font-size:12px;">{{i18n "start_frequency_mhz_2"}}</label>
+                    <input type="number" class="form-control input-sm" id="batchStartFreq" min="470" max="798" value="470" style="width:100%;">
+                </div>
+                <div style="flex:1;">
+                    <label style="display:block; font-size:12px;">{{i18n "step_mhz"}}</label>
+                    <input type="number" class="form-control input-sm" id="batchStep" min="1" value="5" style="width:100%;">
+                </div>
+                <div style="flex:1;">
+                    <label style="display:block; font-size:12px;">{{i18n "number_of_frequency_dots"}}</label>
+                    <input type="number" class="form-control input-sm" id="batchCount" min="1" value="10" style="width:100%;">
+                </div>
+                <button type="button" class="btn btn-default btn-sm" onclick="batchAddFreqPoints()">{{i18n "batch_generate"}}</button>
+            </div>
+            <button type="button" class="btn btn-default btn-sm" style="margin-top:6px;" onclick="addFreqPointRow()">{{i18n "add_frequency_dot"}}</button>
+            <div style="margin-top:8px;"><span>{{i18n "total_frequency_dots_2"}}</span><span id="ftPointCount">0</span><span>{{i18n "m_512_max"}}</span></div>
+            <div style="margin-top:12px;">
+                <button type="button" class="btn btn-success btn-sm" onclick="saveFreqTable()">{{i18n "save"}}</button>
+                <button type="button" class="btn btn-default btn-sm" onclick="backToFreqTableList()">{{i18n "back_to_list"}}</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="/js/common.js"></script>
+    <script src="/js/freqtable.js"></script>
+    <script src="/js/topology-render.js"></script>
+    <script>
+        window.FREQ_TABLE_PREFIX = '/userSettings';
+        window.currentNotAdaHopValue = {{.notAdaHopValue}};
+    </script>
+
+<script>
+    var topologyNodes = {{js .topologyNodes}};
+    var topologyLinks = {{js .topologyLinks}};
+</script>
+
+<script>
+    // postSetting 与共享的 postConfig 行为一致，仅保留别名以兼容既有调用点。
+    function postSetting(url, data) {
+        postConfig(url, data);
+    }
+
+    function submitBandwidth(code) {
+        postSetting("userSettings/bandwidth", {code: code});
+    }
+
+    function submitPower(code) {
+        postSetting("userSettings/power", {code: code});
+    }
+
+    function updateEncryptionPasswordVisibility() {
+        var showPassword = $("#encryptionMode").val() === "1";
+        $("label[for='encryptionPassword']").toggle(showPassword);
+        $("#encryptionPassword").toggle(showPassword);
+    }
+
+    function submitEncryption() {
+        var mode = $("#encryptionMode").val();
+        var password = $("#encryptionPassword").val().trim();
+        if (mode === "1" && !/^[0-9A-Fa-f]{16}$/.test(password)) {
+            layer.msg(I18N.t('encryption_password_data_code_must_be_betw','加密密码须为16个十六进制字符'), {icon: 5, time: 2000});
+            return;
+        }
+        postSetting("userSettings/encryption", {
+            mode: mode,
+            password: password
+        });
+    }
+
+    function activateWorkModeButton(code) {
+        $("#workModeBtnGroup .btn-mode").removeClass("mode-active");
+        $("#workModeBtnGroup .btn-mode[data-mode='" + code + "']").addClass("mode-active");
+    }
+
+    function activateBandwidthButton(code) {
+        $("#bandwidthChips .btn-mode").removeClass("mode-active");
+        $("#bandwidthChips .btn-mode[data-code='" + code + "']").addClass("mode-active");
+    }
+
+    function activatePowerButton(code) {
+        $("#powerChips .btn-mode").removeClass("mode-active");
+        $("#powerChips .btn-mode[data-code='" + code + "']").addClass("mode-active");
+    }
+
+    function activateGlobalSilentButton(code) {
+        $("#globalSilentChips .btn-mode").removeClass("mode-active");
+        $("#globalSilentChips .btn-mode[data-code='" + code + "']").addClass("mode-active");
+    }
+
+    function showWorkModePanel(code) {
+        $(".mode-panel").removeClass("active");
+        var c = String(code);
+        if (c === "0") {
+            $("#fixed-panel").addClass("active");
+        } else if (c === "1") {
+            $("#adaptive-select-panel").addClass("active");
+        } else if (c === "2") {
+            $("#adaptive-hop-panel").addClass("active");
+        } else if (c === "3") {
+            $("#non-adaptive-panel").addClass("active");
+        }
+    }
+
+    // 点击模式按钮：切换频率面板 + 自动下发设置指令
+    // 注意：高亮不再在点击时乐观移动，改由轮询按「当前实际工作模式」驱动（activateWorkModeButton），
+    // 保证高亮始终停在当前所处的工作模式上，点击后不会短暂跑到被点按钮。
+    function selectWorkMode(code, send) {
+        showWorkModePanel(code);
+        if (send) {
+            postSetting("userSettings/workMode", {code: code});
+        }
+    }
+
+    function submitFixedFrequency() {
+        postSetting("userSettings/frequency/fixed", {frequency: $("#fixedFrequency").val()});
+    }
+
+    function submitAdaptiveHop() {
+        postSetting("userSettings/frequency/adaptiveHop", {
+            start: $("#adaHopMin").val(),
+            end: $("#adaHopMax").val()
+        });
+    }
+
+    function submitNonAdaptiveHop() {
+        var tableId = parseInt($("#notAdaHopTable").val(), 10);
+        if (isNaN(tableId)) {
+            layer.msg(I18N.t('please_create_and_select_a_frequency_table','请先在「频表编辑」中创建并选择频表'), {icon: 5, time: 2000});
+            return;
+        }
+        postSetting("userSettings/frequency/nonAdaptiveHop", {tableId: tableId});
+    }
+
+    function submitGlobalSilent(code) {
+        postSetting("userSettings/globalSilent", {code: code});
+    }
+
+    function submitFactoryReset() {
+        layer.confirm(I18N.t('confirm_issuing_the_restore_to_factory_set','确认下发恢复出厂设置指令？'), {
+            btn: [I18N.t('confirm','确认'), I18N.t('cancel','取消')],
+            icon: 3
+        }, function () {
+            postSetting("userSettings/factoryReset", {});
+        });
+    }
+
+    // 原 toggleModePanels 已移除：频率面板改由 showWorkModePanel(code) 按按钮 data-mode 驱动
+
+    function setLedLight(id, color, label, animation) {
+        var target = $("#" + id);
+        if (target.length) {
+            var className = "led-light led-" + (color || "off");
+            if (animation) {
+                className += " led-" + animation;
+            }
+            target.attr("class", className);
+            target.attr("title", label || "");
+            target.attr("role", "img");
+            target.attr("aria-label", label || "");
+        }
+    }
+
+    function setSnapshotText(id, value) {
+        var target = document.getElementById(id);
+        if (target) {
+            target.textContent = value == null || value === "" ? "--" : value;
+        }
+    }
+
+    function setFieldValueIfIdle(id, value) {
+        var target = document.getElementById(id);
+        if (!target) {
+            return;
+        }
+        if (document.activeElement === target) {
+            return;
+        }
+        $(target).val(value == null ? "" : String(value));
+    }
+
+    function escapeAttr(value) {
+        return String(value == null ? "" : value)
+            .replace(/&/g, "&amp;")
+            .replace(/"/g, "&quot;")
+            .replace(/</g, "&lt;")
+            .replace(/>/g, "&gt;");
+    }
+
+    // 数值单元格：越限时加 metric-alarm（整格变红加粗），title 带上阈值区间
+    function buildMetricCell(value, alarm, range) {
+        var text = value == null || value === "" ? "--" : value;
+        var rangeText = range || "--";
+        var title = alarm ? (I18N.t('out_of_threshold_range','超出阈值范围(') + rangeText + ")") : (I18N.t('threshold_range','阈值范围 ') + rangeText);
+        return "<td class=\"" + (alarm ? "metric-alarm" : "") + "\" title=\"" + escapeAttr(title) + "\">"
+            + escapeAttr(text) + "</td>";
+    }
+
+    function renderModuleMetrics(metrics) {
+        var body = $("#moduleMetricsBody");
+        if (!body.length || !metrics) {
+            return;
+        }
+        var rows = $.map(metrics, function (metric) {
+            return "<tr>"
+                + "<td>" + escapeAttr(metric.name) + "</td>"
+                + "<td><span class=\"led-light led-" + escapeAttr(metric.statusColor || "off") + "\" title=\"" + escapeAttr(metric.status) + "\" aria-label=\"" + escapeAttr(metric.status) + "\" role=\"img\"></span></td>"
+                + buildMetricCell(metric.temperature, metric.temperatureAlarm, metric.temperatureRange)
+                + buildMetricCell(metric.voltage, metric.voltageAlarm, metric.voltageRange)
+                + buildMetricCell(metric.current, metric.currentAlarm, metric.currentRange)
+                + "</tr>";
+        }).join("");
+        body.html(rows);
+    }
+
+    function applyUserSnapshot(data) {
+        setSnapshotText("siteRoleLabel", data.siteRoleLabel);
+        setSnapshotText("nodeNameLabel", data.nodeNameLabel);
+        setSnapshotText("nodeTypeLabel", data.nodeTypeLabel);
+        setSnapshotText("deviceIp", data.deviceIp);
+        setLedLight("syncSignalLight", data.syncSignalColor, data.syncSignalLabel, data.syncSignalAnimation);
+        setLedLight("linkQualityLight", data.linkQualityColor, data.linkQualityLabel);
+        setLedLight("faultSignalLight", data.faultSignalColor, data.faultSignalLabel);
+        setLedLight("silentLight", data.silentColor, data.silentLabel);
+        setLedLight("globalSilentLight", data.globalSilentColor, data.globalSilentLabel);
+        setSnapshotText("factoryResetLabel", data.factoryResetLabel);
+        setSnapshotText("bandwidthLabel", data.bandwidthLabel);
+        setSnapshotText("powerLabel", data.powerLabel);
+        setSnapshotText("encryptionLabel", data.encryptionLabel);
+        setSnapshotText("workModeLabel", data.workModeLabel);
+        setSnapshotText("frequencySummaryLabel", data.frequencySummaryLabel);
+        setSnapshotText("thresholdRangeLabel", data.thresholdRangeLabel);
+        setSnapshotText("minThresholdValue", data.minThresholdValue);
+        setSnapshotText("maxThresholdValue", data.maxThresholdValue);
+        renderModuleMetrics(data.moduleMetrics);
+
+        if (window.__topoInstance) { window.__topoInstance.applySnapshot(data); }
+
+        activateBandwidthButton(data.selectedBandwidthCode);
+        activatePowerButton(data.selectedPowerCode);
+        setFieldValueIfIdle("encryptionMode", data.selectedEncryptionCode);
+        updateEncryptionPasswordVisibility();
+        // 工作模式改用按钮组，初始高亮由 Thymeleaf 渲染，下方按快照同步
+        activateGlobalSilentButton(data.selectedGlobalSilentCode);
+        setFieldValueIfIdle("fixedFrequency", data.fixedFrequencyValue);
+        setFieldValueIfIdle("adaHopMin", data.adaHopMinValue);
+        setFieldValueIfIdle("adaHopMax", data.adaHopMaxValue);
+        if (data.notAdaHopValue !== undefined) {
+            window.currentNotAdaHopValue = data.notAdaHopValue;
+            setFieldValueIfIdle("notAdaHopTable", data.notAdaHopValue);
+        }
+
+        $("#globalSilentRow").toggle(!!data.isMainStation);
+        $("#globalSilentSettingSection").toggle(!!data.isMainStation);
+        $("#globalSilentReadonly").toggle(!data.isMainStation);
+        if (data.selectedWorkModeCode !== undefined) {
+            activateWorkModeButton(data.selectedWorkModeCode);
+            showWorkModePanel(data.selectedWorkModeCode);
+        }
+    }
+
+    function refreshUserHome() {
+        var snapshotUrl = $("#snapshotMeta").data("url");
+        $.getJSON(snapshotUrl, function (data) {
+            applyUserSnapshot(data);
+        });
+    }
+
+    // ===== 拓扑与链路概况（共享自 topology-render.js）=====
+
+    // 邻接弹窗当前展示态：null=显示全部链路；非 null=单节点下钻（此时轮询不得覆盖）
+    var adjModalNodeId = null;
+
+    /* 邻接表行渲染收敛到 topology-render.js 的共享实现，与管理员拓扑页保持一致 */
+    function rebuildAdjacencyModal(rows) {
+        TopologyRenderer.renderAdjacencyRows(document.getElementById("adjacencyModalBody"), rows, {
+            colspan: 6,
+            emptyText: I18N.t('no_link_relationship_is_currently_identifi','当前未识别到链路关系'),
+            buttonText: I18N.t('view_signal_to_noise_ratio','查看信噪比')
+        });
+    }
+
+    function openAdjacencyModal(rows, nodeId) {
+        adjModalNodeId = (nodeId !== undefined && nodeId !== null) ? nodeId : null;
+        if (!rows || !rows.length) {
+            rows = (window.__topoInstance ? window.__topoInstance.getLinks()
+                : (typeof topologyLinks !== "undefined" ? topologyLinks : []));
+        }
+        rebuildAdjacencyModal(rows);
+        $("#adjacencyModal").modal("show");
+    }
+
+    $(function () {
+        var tr = new TopologyRenderer().init({
+            svgId: "topologySvg",
+            snrUrl: "devMessage/snr",
+            snapshotUrl: $("#snapshotMeta").data("url"),
+            pollInterval: 3000,
+            onNodeClick: function (nodeId, rows) {
+                // 拓扑图现在位于弹窗内：点节点时先收起拓扑弹窗再开邻接表，避免两层弹窗叠加
+                var $topoModal = $("#topologyModal");
+                if ($topoModal.hasClass("in")) {
+                    $topoModal.one("hidden.bs.modal", function () {
+                        openAdjacencyModal(rows, nodeId);
+                    });
+                    $topoModal.modal("hide");
+                } else {
+                    openAdjacencyModal(rows, nodeId);
+                }
+            },
+            renderAdjacency: function (rows) {
+                // 单节点下钻期间：行集合固定为「该节点的邻接边」，但内容仍要按最新数据刷新，
+                // 否则弹窗开着时收到的信噪比不会显示出来（只有关掉重开才看得到）。
+                if (adjModalNodeId !== null) {
+                    var links = (window.__topoInstance ? window.__topoInstance.getLinks() : rows);
+                    rebuildAdjacencyModal(TopologyRenderer.filterLinksByNode(links, adjModalNodeId));
+                    return;
+                }
+                rebuildAdjacencyModal(rows);
+            },
+            applyOverview: function (data) {
+                if (data.onlineNodeCount !== undefined) { setSnapshotText("onlineNodeCount", data.onlineNodeCount); }
+                if (data.connectionCount !== undefined) { setSnapshotText("connectionCount", data.connectionCount); }
+                if (data.topologyHint !== undefined) { setSnapshotText("topologyHint", data.topologyHint); }
+                if (data.linkQualityColor !== undefined) { setLedLight("overviewLinkQualityLight", data.linkQualityColor, data.linkQualityLabel); }
+            }
+        });
+        // 弹窗关闭（X / 遮罩 / Esc）时清理下钻态并清除拓扑图选中高亮
+        $("#adjacencyModal").on("hidden.bs.modal", function () {
+            adjModalNodeId = null;
+            if (window.__topoInstance) { window.__topoInstance.clearSelection(); }
+        });
+        // 拓扑弹窗：显示后按弹窗实际尺寸重绘一次（隐藏时 SVG 量不到尺寸），关闭时清除选中
+        $("#topologyModal").on("shown.bs.modal", function () {
+            if (window.__topoInstance) { window.__topoInstance.render(); }
+        });
+        $("#topologyModal").on("hidden.bs.modal", function () {
+            if (window.__topoInstance) { window.__topoInstance.clearSelection(); }
+        });
+        tr.setData(topologyNodes, topologyLinks);
+        tr.render();
+        rebuildAdjacencyModal(topologyLinks);
+
+        showWorkModePanel($("#workModeBtnGroup .btn-mode.mode-active").attr("data-mode") || "0");
+        $("#encryptionMode").on("change", updateEncryptionPasswordVisibility);
+        updateEncryptionPasswordVisibility();
+        refreshUserHome();
+        setInterval(refreshUserHome, 3000);
+        showUnknownDataToast();
+    });
+</script>
+</body>
+</html>

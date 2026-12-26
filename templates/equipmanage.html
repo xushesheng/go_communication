@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="utf-8">
+    <meta name="renderer" content="webkit|ie-comp|ie-stand">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+    <meta http-equiv="Cache-Control" content="no-siteapp"/>
+    <title>{{i18n "device_management"}}</title>
+    <link href="assets/css/bootstrap.min.css" rel="stylesheet"/>
+    <link rel="stylesheet" href="assets/css/ace.min.css"/>
+    <link rel="stylesheet" href="assets/css/font-awesome.min.css"/>
+    <link rel="stylesheet" href="/css/style.css"/>
+    <link rel="stylesheet" href="/css/theme-sky.css"/>
+    <link rel="stylesheet" href="/css/theme-glass.css"/>
+    <style>
+        body {
+            background: transparent;
+            color: #dbe9ff;
+        }
+
+        .device-page {
+            padding: 10px 10px 12px;
+        }
+
+        .compact-row {
+            margin-left: -6px;
+            margin-right: -6px;
+        }
+
+        .compact-row > [class*='col-'] {
+            padding-left: 6px;
+            padding-right: 6px;
+        }
+
+        .form-group {
+            margin-bottom: 12px;
+        }
+
+        .control-narrow {
+            max-width: 180px;
+        }
+
+        .control-medium {
+            max-width: 220px;
+        }
+
+        .config-actions {
+            margin-top: 10px;
+        }
+
+        .config-actions .btn {
+            width: auto;
+            min-width: 118px;
+        }
+
+        .config-note {
+            color: #8ab7e2;
+            font-size: 12px;
+            margin: 6px 0 0;
+        }
+
+        .power-calibration-table-wrap {
+            max-height: calc(100vh - 220px);
+            overflow: auto;
+            border-radius: 10px;
+        }
+
+        .power-calibration-table {
+            width: 100%;
+            margin-bottom: 0;
+            table-layout: fixed;
+        }
+
+        .power-calibration-table th,
+        .power-calibration-table td {
+            padding: 6px 10px !important;
+            text-align: center;
+            vertical-align: middle !important;
+            white-space: nowrap;
+        }
+
+        .power-calibration-table thead th {
+            position: sticky;
+            top: 0;
+            z-index: 2;
+        }
+
+        .power-calibration-table th:first-child {
+            width: 24%;
+        }
+
+        .power-calibration-input {
+            width: 100%;
+            min-width: 110px;
+            height: 30px;
+            margin: 0;
+            padding: 2px 8px;
+            text-align: center;
+        }
+
+        .version-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 10px;
+        }
+
+        .version-item {
+            border: 1px solid rgba(83, 160, 255, 0.18);
+            background: rgba(4, 18, 40, 0.5);
+            border-radius: 8px;
+            padding: 12px 14px;
+            min-height: 88px;
+        }
+
+        .version-label {
+            color: #8ab7e2;
+            font-size: 12px;
+            margin-bottom: 8px;
+        }
+
+        .version-value {
+            font-size: 22px;
+            font-weight: 600;
+            color: #ffffff;
+            letter-spacing: 1px;
+        }
+
+        .status-chip {
+            display: inline-block;
+            margin-top: 4px;
+            padding: 3px 10px;
+            border-radius: 999px;
+            background: rgba(95, 179, 255, 0.16);
+            color: #9fd0ff;
+            font-size: 12px;
+        }
+
+        .power-modal {
+            display: none;
+            padding: 18px 18px 6px;
+            background: #07192f;
+            color: #dbe9ff;
+        }
+
+        .power-modal .form-group label {
+            color: #9fd0ff;
+        }
+
+        @media (max-width: 991px) {
+            .device-page {
+                padding: 10px 8px 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+<div id="head" title="{{.head}}"></div>
+<div id="mode" title="{{.mode}}"></div>
+
+<div class="page-content clearfix device-page">
+    <div class="row">
+        <div class="col-sm-12">
+            <div class="config-card">
+                <div class="card-title">{{i18n "version_information"}}</div>
+                <div class="card-body-inner">
+                    <div class="version-grid">
+                        <div class="version-item">
+                            <div class="version-label">{{i18n "web_network_management_software_version"}}</div>
+                            <div class="version-value" id="webVersion">{{.webVersion}}</div>
+                        </div>
+                        <div class="version-item">
+                            <div class="version-label">{{i18n "main_control_software_version"}}</div>
+                            <div class="version-value" id="mcVersion">{{.mcVersion}}</div>
+                        </div>
+                        <div class="version-item">
+                            <div class="version-label">{{i18n "networking_software_version"}}</div>
+                            <div class="version-value" id="netVersion">{{.netVersion}}</div>
+                        </div>
+                        <div class="version-item">
+                            <div class="version-label">{{i18n "rf_processing_software_version"}}</div>
+                            <div class="version-value" id="rfVersion">{{.rfVersion}}</div>
+                        </div>
+                        <div class="version-item">
+                            <div class="version-label">{{i18n "baseband_processing_software_version"}}</div>
+                            <div class="version-value" id="basebandVersion">{{.basebandVersion}}</div>
+                        </div>
+                    </div>
+                    <div class="config-actions">
+                        <button type="button" class="btn btn-info btn-sm" onclick="queryVersion()">{{i18n "query_version_information"}}</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-sm-12">
+            <div class="config-card">
+                <div class="card-title">{{i18n "frequency_parameter_settings"}}</div>
+                <div class="card-body-inner">
+                    <div class="row compact-row">
+                        <div class="col-sm-4">
+                            <div class="form-group">
+                                <label for="minThreshold">{{i18n "minimum_frequency_threshold_mhz"}}</label>
+                                <input type="number" class="form-control control-medium" id="minThreshold"
+                                       value="{{.minThresholdValue}}" min="0" max="798">
+                            </div>
+                        </div>
+                        <div class="col-sm-4">
+                            <div class="form-group">
+                                <label for="maxThreshold">{{i18n "maximum_frequency_threshold_mhz"}}</label>
+                                <input type="number" class="form-control control-medium" id="maxThreshold"
+                                       value="{{.maxThresholdValue}}" min="0" max="798">
+                            </div>
+                        </div>
+                        <div class="col-sm-4">
+                            <div class="config-actions">
+                                <button type="button" class="btn btn-success btn-sm" onclick="submitThreshold()">{{i18n "transmission_threshold_setting"}}</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row compact-row">
+                        <div class="col-sm-4">
+                            <div class="form-group">
+                                <label for="hopRate">{{i18n "frequency_hopping_rate"}}</label>
+                                <input type="number" class="form-control control-narrow" id="hopRate"
+                                       value="{{.hopRateValue}}" min="0" max="2000">
+                            </div>
+                        </div>
+                        <div class="col-sm-4">
+                            <div class="config-actions">
+                                <button type="button" class="btn btn-success btn-sm" onclick="submitHopRate()">{{i18n "transmission_frequency_hopping_rate"}}</button>
+                            </div>
+                            <p class="config-note">{{i18n "range_0_to_2000"}}</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-sm-12">
+            <div class="config-card">
+                <div class="card-title">{{i18n "power_amplifier_calibration"}}</div>
+                <div class="card-body-inner">
+                    <span class="status-chip" id="workModeLabel">{{i18n "current_operating_mode_3"}}{{.workModeLabel}}</span>
+                    <div class="config-actions">
+                        <button type="button" class="btn btn-primary btn-sm" onclick="openPowerCalibration()">{{i18n "open_power_calibration_pop_up"}}</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="powerCalibrationModal" class="power-modal" style="display: none;">
+    <div class="power-calibration-table-wrap">
+        <table class="table table-bordered power-calibration-table" id="powerCalibrationTable">
+            <thead>
+                <tr>
+                    <th scope="col">{{i18n "power_calibration_frequency_mhz"}}</th>
+                    <th scope="col">{{i18n "power_amplifier_1_attenuation_coefficient"}}</th>
+                    <th scope="col">{{i18n "power_amplifier_2_attenuation_coefficient"}}</th>
+                </tr>
+            </thead>
+            <tbody id="powerCalibrationBody"></tbody>
+        </table>
+    </div>
+    <p class="config-note">{{i18n "power_calibration_range_note"}}</p>
+</div>
+
+<script>window.I18N=window.I18N||{dict:{},t:function(k,f){return f||k;}};</script>
+	<script src="/i18n/messages.js"></script>
+	<script src="/js/i18n-switch.js"></script>
+	<script src="/js/jquery-1.9.1.min.js"></script>
+<script src="assets/js/bootstrap.min.js"></script>
+<script src="assets/layer/layer.js" type="text/javascript"></script>
+<script src="/js/common.js"></script>
+
+<script>
+    function readNumber(selector, label, min, max) {
+        var rawValue = $(selector).val();
+        var value = parseInt(rawValue, 10);
+        if (isNaN(value)) {
+            layer.msg(I18N.t('please_enter_2','请输入') + label, {icon: 0, time: 1500});
+            return null;
+        }
+        if (value < min || value > max) {
+            layer.msg(label + I18N.t('must_be_between','范围应为 ') + min + I18N.t('to',' 到 ') + max, {icon: 5, time: 2000});
+            return null;
+        }
+        return value;
+    }
+
+    function queryVersion() {
+        postConfig("equipmanage/query", {});
+    }
+
+    function submitThreshold() {
+        var minThreshold = readNumber("#minThreshold", I18N.t('minimum_frequency_threshold','最小频率阈值'), 0, 798);
+        if (minThreshold === null) {
+            return;
+        }
+        var maxThreshold = readNumber("#maxThreshold", I18N.t('maximum_frequency_threshold','最大频率阈值'), 0, 798);
+        if (maxThreshold === null) {
+            return;
+        }
+        if (minThreshold >= maxThreshold) {
+            layer.msg(I18N.t('the_minimum_frequency_threshold_must_be_le','最小频率阈值必须小于最大频率阈值'), {icon: 5, time: 2000});
+            return;
+        }
+        postConfig("equipmanage/threshold", {
+            minFrequency: minThreshold,
+            maxFrequency: maxThreshold
+        });
+    }
+
+    function submitHopRate() {
+        var hopRate = readNumber("#hopRate", I18N.t('frequency_hopping_rate','跳频速率'), 0, 2000);
+        if (hopRate === null) {
+            return;
+        }
+        postConfig("equipmanage/hop-rate", {hopRate: hopRate});
+    }
+
+    function appendPowerCalibrationInput(row, frequency, amplifier, value) {
+        var input = $("<input>", {
+            type: "number",
+            min: "-64",
+            max: "64",
+            step: "1",
+            value: value,
+            "class": "form-control power-calibration-input",
+            "data-amplifier": amplifier
+        });
+        input.attr("aria-label", I18N.t(
+            'power_calibration_input_label',
+            '{0} MHz 功放{1}衰减系数',
+            [frequency, amplifier]
+        ));
+        row.append($("<td>").append(input));
+    }
+
+    function populatePowerCalibrationTable(points) {
+        var tbody = $("#powerCalibrationBody").empty();
+        $.each(points, function (_, point) {
+            var frequency = parseInt(point.frequency, 10);
+            var row = $("<tr>").attr("data-frequency", frequency);
+            row.append($("<td>").text(frequency));
+            appendPowerCalibrationInput(row, frequency, 1, point.power1Attenuation);
+            appendPowerCalibrationInput(row, frequency, 2, point.power2Attenuation);
+            tbody.append(row);
+        });
+    }
+
+    function readPowerAttenuation(input) {
+        var $input = $(input);
+        var rawValue = $.trim($input.val());
+        var value;
+        if (/^[+-]?\d+$/.test(rawValue)) {
+            value = parseInt(rawValue, 10);
+        }
+        if (value === undefined || isNaN(value) || value < -64 || value > 64) {
+            $input.focus();
+            layer.msg(I18N.t(
+                'power_calibration_attenuation_integer_range',
+                '功放衰减系数必须为-64～64之间的整数'
+            ), {icon: 5, time: 2000});
+            return null;
+        }
+        return value;
+    }
+
+    function collectPowerCalibrationPoints() {
+        var points = [];
+        var valid = true;
+        $("#powerCalibrationBody tr").each(function () {
+            var row = $(this);
+            var frequency = parseInt(row.attr("data-frequency"), 10);
+            var power1 = readPowerAttenuation(row.find('input[data-amplifier="1"]')[0]);
+            if (power1 === null) {
+                valid = false;
+                return false;
+            }
+            var power2 = readPowerAttenuation(row.find('input[data-amplifier="2"]')[0]);
+            if (power2 === null) {
+                valid = false;
+                return false;
+            }
+            points.push({
+                frequency: frequency,
+                power1Attenuation: power1,
+                power2Attenuation: power2
+            });
+        });
+        if (!valid) {
+            return null;
+        }
+        if (points.length !== 17) {
+            layer.msg(I18N.t(
+                'power_calibration_load_failed',
+                '读取功放校准系数失败，请刷新页面后重试'
+            ), {icon: 5, time: 2000});
+            return null;
+        }
+        return points;
+    }
+
+    function openPowerCalibration() {
+        $.ajax({
+            type: 'GET',
+            url: 'equipmanage/power-calibration/data',
+            dataType: 'json',
+            cache: false,
+            success: function (points) {
+                if (!points || points.length !== 17) {
+                    layer.msg(I18N.t(
+                        'power_calibration_load_failed',
+                        '读取功放校准系数失败，请刷新页面后重试'
+                    ), {icon: 5, time: 2000});
+                    return;
+                }
+                populatePowerCalibrationTable(points);
+                var width = Math.min(780, Math.max(340, $(window).width() - 32));
+                var height = Math.min(900, Math.max(360, $(window).height() - 40));
+                layer.open({
+                    type: 1,
+                    title: I18N.t('power_amplifier_calibration', '功放校准'),
+                    area: [width + "px", height + "px"],
+                    shadeClose: true,
+                    content: $("#powerCalibrationModal"),
+                    btn: [I18N.t('transmission_calibration', '发送校准'), I18N.t('cancel', '取消')],
+                    yes: function (index) {
+                        var points = collectPowerCalibrationPoints();
+                        if (points === null) {
+                            return;
+                        }
+                        postConfig("equipmanage/power-calibration", {
+                            points: JSON.stringify(points)
+                        });
+                        layer.close(index);
+                    },
+                    end: function () {
+                        $("#powerCalibrationModal").hide();
+                    }
+                });
+            },
+            error: function () {
+                layer.msg(I18N.t(
+                    'power_calibration_load_failed',
+                    '读取功放校准系数失败，请刷新页面后重试'
+                ), {icon: 5, time: 2000});
+            }
+        });
+    }
+
+    $(function () {
+        showAckNackToast();
+
+        // 局部刷新：只更新只读展示字段（版本 / 工作模式），不触碰频率参数表单输入框
+        function refreshDevice() {
+            $.getJSON("equipmanage/snapshot", function (data) {
+                if (!data) { return; }
+                if (data.webVersion !== undefined) { $("#webVersion").text(data.webVersion); }
+                if (data.mcVersion !== undefined) { $("#mcVersion").text(data.mcVersion); }
+                if (data.netVersion !== undefined) { $("#netVersion").text(data.netVersion); }
+                if (data.rfVersion !== undefined) { $("#rfVersion").text(data.rfVersion); }
+                if (data.basebandVersion !== undefined) { $("#basebandVersion").text(data.basebandVersion); }
+                if (data.workModeLabel !== undefined) { $("#workModeLabel").text(I18N.t('current_operating_mode','当前工作模式：') + data.workModeLabel); }
+            }).fail(function () {
+                // 网络异常静默跳过，下次轮询自动恢复
+            });
+        }
+        refreshDevice();
+        setInterval(refreshDevice, 120000);
+    });
+</script>
+</body>
+</html>

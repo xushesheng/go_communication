@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="utf-8">
+    <meta name="renderer" content="webkit|ie-comp|ie-stand">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+    <meta http-equiv="Cache-Control" content="no-siteapp"/>
+    <title>{{i18n "network_parameter_configuration"}}</title>
+    <link href="assets/css/bootstrap.min.css" rel="stylesheet"/>
+    <link rel="stylesheet" href="assets/css/ace.min.css"/>
+    <link rel="stylesheet" href="assets/css/font-awesome.min.css"/>
+    <link rel="stylesheet" href="/css/style.css"/>
+    <link rel="stylesheet" href="/css/theme-sky.css"/>
+    <link rel="stylesheet" href="/css/theme-glass.css"/>
+    <style>
+        body {
+            background: transparent;
+            color: #dbe9ff;
+        }
+
+        .network-config-page {
+            padding: 10px 10px 12px;
+        }
+
+        .compact-row {
+            margin-left: -6px;
+            margin-right: -6px;
+        }
+
+        .compact-row > [class*='col-'] {
+            padding-left: 6px;
+            padding-right: 6px;
+        }
+
+        .form-group {
+            margin-bottom: 12px;
+        }
+
+        .control-narrow {
+            max-width: 180px;
+        }
+
+        .config-note {
+            color: #8ab7e2;
+            font-size: 12px;
+            margin: 6px 0 0;
+        }
+
+        .config-actions {
+            margin-top: 10px;
+        }
+
+        .config-actions .btn {
+            width: auto;
+            min-width: 120px;
+        }
+
+        .current-value {
+            margin-top: 6px;
+            font-size: 12px;
+            color: #8ab7e2;
+        }
+
+        .current-value span {
+            color: #9fd0ff;
+            font-weight: 600;
+        }
+
+        .segment-block {
+            margin-bottom: 14px;
+        }
+
+        .segment-label {
+            display: block;
+            margin-bottom: 8px;
+            color: #9fd0ff;
+            font-weight: 600;
+        }
+
+        .octet-group {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+
+        .octet-input {
+            width: 64px;
+            text-align: center;
+        }
+
+        .octet-dot {
+            color: #8ab7e2;
+            font-size: 16px;
+            line-height: 34px;
+        }
+
+        .network-footer {
+            margin-top: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .network-footer .config-note {
+            margin: 0;
+        }
+
+        @media (max-width: 991px) {
+            .network-config-page {
+                padding: 10px 8px 12px;
+            }
+
+            .network-footer {
+                align-items: flex-start;
+            }
+        }
+    </style>
+</head>
+<body>
+<div id="head" title="{{.head}}"></div>
+<div id="mode" title="{{.mode}}"></div>
+
+<div class="page-content clearfix network-config-page">
+    <div class="row">
+        <div class="col-sm-12">
+            <div class="config-card">
+                <div class="card-title">{{i18n "node_information_setting"}}</div>
+                <div class="card-body-inner">
+                    <div class="row compact-row">
+                        <div class="col-sm-4">
+                            <div class="form-group">
+                                <label for="nodeNameInput">{{i18n "node_name"}}</label>
+                                <input type="number" class="form-control control-narrow" id="nodeNameInput"
+                                       value="{{.nodeNameValue}}" min="0" max="31">
+                                <p class="config-note">{{i18n "range_0_to_31"}}</p>
+                            </div>
+                        </div>
+                        <div class="col-sm-4">
+                            <div class="form-group">
+                                <label for="nodeTypeInput">{{i18n "node_type"}}</label>
+                                <select class="form-control control-narrow" id="nodeTypeInput">
+                                    <option value="">{{i18n "please_select"}}</option>
+                                    <option value="1" {{if eq .nodeTypeValue 1}}selected{{end}}>{{i18n "central_node"}}</option>
+                                    <option value="2" {{if eq .nodeTypeValue 2}}selected{{end}}>{{i18n "non_central_node"}}</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="col-sm-4">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-sm-12">
+            <div class="config-card">
+                <div class="card-title">{{i18n "network_parameter_setting"}}</div>
+                <div class="card-body-inner">
+                    <div class="segment-block">
+                        <span class="segment-label">{{i18n "ip_address"}}</span>
+                        <div class="octet-group">
+                            <input type="number" class="form-control octet-input" id="ip1" value="{{.IPB1}}" min="0" max="255" aria-label="IP地址第1段">
+                            <span class="octet-dot">.</span>
+                            <input type="number" class="form-control octet-input" id="ip2" value="{{.IPB2}}" min="0" max="255" aria-label="IP地址第2段">
+                            <span class="octet-dot">.</span>
+                            <input type="number" class="form-control octet-input" id="ip3" value="{{.IPB3}}" min="0" max="255" aria-label="IP地址第3段">
+                            <span class="octet-dot">.</span>
+                            <input type="number" class="form-control octet-input" id="ip4" value="{{.IPB4}}" min="0" max="255" aria-label="IP地址第4段">
+                        </div>
+                    </div>
+
+                    <div class="segment-block">
+                        <span class="segment-label">{{i18n "subnet_mask"}}</span>
+                        <div class="octet-group">
+                            <input type="number" class="form-control octet-input" id="ym1" value="{{.YMB1}}" min="0" max="255" aria-label="子网掩码第1段">
+                            <span class="octet-dot">.</span>
+                            <input type="number" class="form-control octet-input" id="ym2" value="{{.YMB2}}" min="0" max="255" aria-label="子网掩码第2段">
+                            <span class="octet-dot">.</span>
+                            <input type="number" class="form-control octet-input" id="ym3" value="{{.YMB3}}" min="0" max="255" aria-label="子网掩码第3段">
+                            <span class="octet-dot">.</span>
+                            <input type="number" class="form-control octet-input" id="ym4" value="{{.YMB4}}" min="0" max="255" aria-label="子网掩码第4段">
+                        </div>
+                    </div>
+
+                    <div class="segment-block">
+                        <span class="segment-label">{{i18n "gateway_address"}}</span>
+                        <div class="octet-group">
+                            <input type="number" class="form-control octet-input" id="wg1" value="{{.WGB1}}" min="0" max="255" aria-label="网关地址第1段">
+                            <span class="octet-dot">.</span>
+                            <input type="number" class="form-control octet-input" id="wg2" value="{{.WGB2}}" min="0" max="255" aria-label="网关地址第2段">
+                            <span class="octet-dot">.</span>
+                            <input type="number" class="form-control octet-input" id="wg3" value="{{.WGB3}}" min="0" max="255" aria-label="网关地址第3段">
+                            <span class="octet-dot">.</span>
+                            <input type="number" class="form-control octet-input" id="wg4" value="{{.WGB4}}" min="0" max="255" aria-label="网关地址第4段">
+                        </div>
+                    </div>
+
+                    <div class="network-footer">
+                        <div class="config-actions">
+                            <button type="button" class="btn btn-success btn-sm" onclick="submitNetworkConfig()">{{i18n "transmission_network_configuration"}}</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>window.I18N=window.I18N||{dict:{},t:function(k,f){return f||k;}};</script>
+	<script src="/i18n/messages.js"></script>
+	<script src="/js/i18n-switch.js"></script>
+	<script src="/js/jquery-1.9.1.min.js"></script>
+<script src="assets/js/bootstrap.min.js"></script>
+<script src="assets/layer/layer.js" type="text/javascript"></script>
+<script src="/js/common.js"></script>
+
+<script>
+    function readNumber(selector, label, min, max) {
+        var rawValue = $(selector).val();
+        var value = parseInt(rawValue, 10);
+        if (isNaN(value)) {
+            layer.msg(I18N.t('please_enter_2','请输入') + label, {icon: 0, time: 1500});
+            return null;
+        }
+        if (value < min || value > max) {
+            layer.msg(label + I18N.t('must_be_between','范围应为 ') + min + I18N.t('to',' 到 ') + max, {icon: 5, time: 2000});
+            return null;
+        }
+        return value;
+    }
+
+    function readIpv4(prefix, label) {
+        var parts = [];
+        for (var index = 1; index <= 4; index++) {
+            var value = readNumber("#" + prefix + index, label + I18N.t('no_2','第') + index + I18N.t('m','段'), 0, 255);
+            if (value === null) {
+                return null;
+            }
+            parts.push(value);
+        }
+        return parts;
+    }
+
+    function submitNetworkConfig() {
+        var nodeType = parseInt($("#nodeTypeInput").val(), 10);
+        if (nodeType !== 1 && nodeType !== 2) {
+            layer.msg(I18N.t('please_select','请选择') + I18N.t('node_type','节点类型'), {icon: 5, time: 2000});
+            return;
+        }
+
+        var nodeName = readNumber("#nodeNameInput", I18N.t('node_name','节点名'), 0, 31);
+        if (nodeName === null) {
+            return;
+        }
+
+        var ip = readIpv4("ip", I18N.t('ip_address','IP地址'));
+        if (!ip) {
+            return;
+        }
+        var mask = readIpv4("ym", I18N.t('subnet_mask','子网掩码'));
+        if (!mask) {
+            return;
+        }
+        var gateway = readIpv4("wg", I18N.t('gateway_address','网关地址'));
+        if (!gateway) {
+            return;
+        }
+
+        layer.confirm(I18N.t('confirm_sending_the_network_parameter_conf','确认要发送网络参数配置吗？'), {icon: 0}, function (index) {
+            postConfig("wangluo_setting", {
+                nodeName: nodeName,
+                nodeType: nodeType,
+                ip1: ip[0],
+                ip2: ip[1],
+                ip3: ip[2],
+                ip4: ip[3],
+                ym1: mask[0],
+                ym2: mask[1],
+                ym3: mask[2],
+                ym4: mask[3],
+                wg1: gateway[0],
+                wg2: gateway[1],
+                wg3: gateway[2],
+                wg4: gateway[3]
+            });
+            layer.close(index);
+        });
+    }
+
+</script>
+</body>
+</html>

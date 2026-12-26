@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="RemoteTargetsManager">
+    <targets>
+      <target name="root@192.168.1.53:22" type="ssh/sftp" uuid="ae4304fc-0aa8-4369-bbd1-82880e1201dc">
+        <config>
+          <option name="projectRootOnTarget" value="/root/wangguan/go-wangguan" />
+          <option name="serverName" value="root@192.168.1.53:22 password" />
+        </config>
+        <ContributedStateBase type="GoLanguageRuntime">
+          <config>
+            <option name="goRoot" value="/root/wangguan/go-wangguan/wangguan" />
+          </config>
+        </ContributedStateBase>
+      </target>
+    </targets>
+  </component>
+</project>

@@ -1,0 +1,140 @@
+
+body {
+    background-image: url(../picture/login_bg_01.jpg);
+    background-repeat: no-repeat;
+    background-position: center center;
+    background-size: 100% 100%;
+    height: 100vh;
+    margin: 0;
+}
+
+.loginBodyCenter {
+    background: url(../picture/login_bg_05.png) no-repeat;
+    width: 500px;
+    position: relative;
+    height: 98%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    align-content: flex-start;
+    z-index: 10
+}
+.loginBody {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.loginTitle {
+    text-align: center;
+    margin-bottom:  20px;
+}
+
+.loginTitle p {
+    font-size: 28px;
+    font-family: AlibabaPuHuiTiB;
+    font-weight: 700;
+    color: #c0efff;
+    letter-spacing: .02604rem;
+    background: linear-gradient(0deg, #C2F0FF 0%, #DEF7FF 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent
+}
+
+.loginForm {
+    margin-top: 20px;
+}
+.loginFormTitle {
+    text-align: center;
+    font-size: 22px;
+    color: white;
+    margin-bottom: 25px;
+    font-weight: 500;
+
+}
+
+.loginFormInput {
+    /*width: 2.08333rem;
+    height: .28125rem;*/
+    background: rgba(0, 168, 255, .1);
+    border: 1px solid #00C0FF;
+    /*margin: 0 auto .10417rem;*/
+    margin-bottom: 25px;
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    align-content: flex-start
+}
+
+.loginFormInputUser {
+    border: 1px  #00C0FF;
+    margin-bottom: 25px;
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    align-content: flex-start
+}
+.loginFormInput .el-form-item__content {
+    width: 100% !important;
+}
+
+.loginFormInput .el-input__prefix {
+    font-size: 18px;
+    color: #FFF;
+}
+
+.loginFormInput .el-input--prefix .el-input__inner {
+    padding-left: 35px !important;
+    height: 40px;
+}
+
+.loginFormInput input {
+    width: 100%;
+    position: relative;
+    height: 100%;
+    border: 0;
+    background: none;
+    font-size: .08333rem;
+    font-family: PingFang;
+    font-weight: 500;
+    outline: none;
+    color: #fff
+}
+
+.remember-forget {
+    display: flex;
+    justify-content: space-between;
+    width: 2.08333rem;
+    align-items: center;
+    margin: 0 auto .10417rem;
+    align-content: flex-start
+}
+
+.remember-forget .forgetPwd {
+    font-size: .07292rem;
+    font-family: PingFang;
+    font-weight: 500;
+    color: #00b8ff
+}
+
+.loginBtn {
+    /*width: 2.08333rem;
+    height: .28125rem;*/
+    width: 2.08333rem;
+    height: 45px;
+    background: linear-gradient(0deg, #0060FF, #0096FF);
+    font-size: .10417rem;
+    font-family: PingFang;
+    font-weight: 800;
+    color: #fff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    align-content: flex-start;
+    cursor: pointer;
+    /*margin: .20833rem auto 0;*/
+    margin-bottom: 15px;
+}
+

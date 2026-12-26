@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="utf-8">
+    <meta name="renderer" content="webkit|ie-comp|ie-stand">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+    <meta http-equiv="Cache-Control" content="no-siteapp"/>
+    <title>{{i18n "communication_status"}}</title>
+    <link href="assets/css/bootstrap.min.css" rel="stylesheet"/>
+    <link rel="stylesheet" href="assets/css/ace.min.css"/>
+    <link rel="stylesheet" href="assets/css/font-awesome.min.css"/>
+    <link rel="stylesheet" href="/css/style.css"/>
+    <link rel="stylesheet" href="/css/theme-sky.css"/>
+    <link rel="stylesheet" href="/css/theme-glass.css"/>
+    <style>
+        body {
+            background: transparent;
+            color: #dbe9ff;
+        }
+
+        .status-page {
+            padding: 10px 10px 12px;
+        }
+
+        .stat-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 10px;
+        }
+
+        .stat-item {
+            border: 1px solid rgba(83, 160, 255, 0.18);
+            background: rgba(4, 18, 40, 0.5);
+            border-radius: 8px;
+            padding: 14px;
+            min-height: 98px;
+        }
+
+        .stat-label {
+            color: #8ab7e2;
+            font-size: 12px;
+            margin-bottom: 8px;
+        }
+
+        .stat-value {
+            font-size: 28px;
+            font-weight: 600;
+            color: #ffffff;
+            line-height: 1.1;
+        }
+
+        .stat-unit {
+            margin-top: 8px;
+            color: #9fd0ff;
+            font-size: 12px;
+        }
+
+        .config-note {
+            color: #8ab7e2;
+            font-size: 12px;
+            margin: 8px 0 0;
+        }
+
+        .config-actions {
+            margin-top: 12px;
+        }
+
+        .config-actions .btn {
+            width: auto;
+            min-width: 118px;
+        }
+
+        @media (max-width: 991px) {
+            .status-page {
+                padding: 10px 8px 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+<div id="head" title="{{.head}}"></div>
+<div id="mode" title="{{.mode}}"></div>
+
+<div class="page-content clearfix status-page">
+    <div class="row">
+        <div class="col-sm-12">
+            <div class="config-card">
+                <div class="card-title">{{i18n "communication_status_overview"}}</div>
+                <div class="card-body-inner">
+                    <div class="stat-grid">
+                        <div class="stat-item">
+                            <div class="stat-label">{{i18n "communication_data_statistics"}}</div>
+                            <div class="stat-value" id="communicationCount">{{.communicationCount}}</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-label">{{i18n "bit_error_rate"}}</div>
+                            <div class="stat-value" id="berValue">{{.berValue}}</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-label">{{i18n "packet_loss_rate"}}</div>
+                            <div class="stat-value" id="packetLossValue">{{.packetLossValue}}</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-sm-12">
+            <div class="config-card">
+                <div class="card-title">{{i18n "statistics_operation"}}</div>
+                <div class="card-body-inner">
+                    <div class="config-actions">
+                        <button type="button" class="btn btn-danger btn-sm" onclick="clearStatistics()">{{i18n "statistics_data_clearing"}}</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>window.I18N=window.I18N||{dict:{},t:function(k,f){return f||k;}};</script>
+	<script src="/i18n/messages.js"></script>
+	<script src="/js/i18n-switch.js"></script>
+	<script src="/js/jquery-1.9.1.min.js"></script>
+<script src="assets/js/bootstrap.min.js"></script>
+<script src="assets/layer/layer.js" type="text/javascript"></script>
+<script src="/js/common.js"></script>
+
+<script>
+    function clearStatistics() {
+        layer.confirm(I18N.t('confirm_clearing_the_communication_statist','确认要清理通信统计数据吗？'), {icon: 0}, function (index) {
+            postConfig("communication/clear", {});
+            layer.close(index);
+        });
+    }
+
+    $(function () {
+        showAckNackToast();
+
+        // 局部刷新：替代原整页 <meta http-equiv="refresh">，避免打断用户操作
+        function refreshCommunication() {
+            $.getJSON("communication/snapshot", function (data) {
+                if (!data) { return; }
+                if (data.communicationCount !== undefined) {
+                    $("#communicationCount").text(data.communicationCount);
+                }
+                if (data.berValue !== undefined) {
+                    $("#berValue").text(data.berValue);
+                }
+                if (data.packetLossValue !== undefined) {
+                    $("#packetLossValue").text(data.packetLossValue);
+                }
+            }).fail(function () {
+                // 网络异常时静默跳过，下次轮询自动恢复
+            });
+        }
+        refreshCommunication();
+        setInterval(refreshCommunication, 120000);
+    });
+</script>
+</body>
+</html>

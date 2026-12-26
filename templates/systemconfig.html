@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-page-node-id="n10fI262J2vzZJQXsUS429">
+<head data-page-node-id="nQBt2Niqw8fx9uBexnIcej">
+    <meta charset="utf-8" data-page-node-id="lT3dbBKQl5cEaWgLGCfvFb">
+    <meta name="renderer" content="webkit|ie-comp|ie-stand" data-page-node-id="yqhZ2QOdkrsQB78jk6bYDt">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1" data-page-node-id="XqU4q9teOp4AutpPNEa3m4">
+    <meta http-equiv="Cache-Control" content="no-siteapp" data-page-node-id="eL4UVc74CvC3YEySIE7evn"/>
+    <title>{{i18n "system_configuration"}}</title>
+    <link href="assets/css/bootstrap.min.css" rel="stylesheet" data-page-node-id="Mb6MtEJoYrf2A7HsonEm2l"/>
+    <link rel="stylesheet" href="assets/css/ace.min.css" data-page-node-id="7rNnAqBQK0pXDfvtKplKor"/>
+    <link rel="stylesheet" href="assets/css/font-awesome.min.css" data-page-node-id="BQj1pMvOkp1x473KpBaRW3"/>
+    <link rel="stylesheet" href="/css/style.css" data-page-node-id="Qf3JCFvpJy05lOHXDLA5F4"/>
+    <link rel="stylesheet" href="/css/theme-sky.css" data-page-node-id="EUYn69ABegE0tHKDULOSd9"/>
+    <link rel="stylesheet" href="/css/theme-glass.css" data-page-node-id="GcSWRm300P70AySkSqSbP1"/>
+    <style>
+        body {
+            background: transparent;
+            color: #dbe9ff;
+        }
+
+        .system-config-page {
+            padding: 10px 10px 12px;
+        }
+
+        .config-note {
+            color: #8ab7e2;
+            font-size: 12px;
+            margin: 6px 0 0;
+        }
+
+        .config-actions {
+            margin-top: 10px;
+        }
+
+        .config-actions .btn,
+        .action-col .btn {
+            min-width: 108px;
+        }
+
+        .current-value {
+            margin-top: 6px;
+            font-size: 12px;
+            color: #8ab7e2;
+        }
+
+        .current-value span {
+            color: #9fd0ff;
+            font-weight: 600;
+        }
+
+        .compact-row {
+            margin-left: -6px;
+            margin-right: -6px;
+        }
+
+        .compact-row > [class*='col-'] {
+            padding-left: 6px;
+            padding-right: 6px;
+        }
+
+        .form-group {
+            margin-bottom: 12px;
+        }
+
+        .control-narrow {
+            max-width: 180px;
+        }
+
+        .control-medium {
+            max-width: 220px;
+        }
+
+        .control-wide {
+            max-width: 240px;
+        }
+
+        .input-group-addon {
+            background: rgba(12, 47, 95, 0.72);
+            border-color: rgba(83, 160, 255, 0.28);
+            color: #9fd0ff;
+        }
+
+        .split-line {
+            height: 1px;
+            margin: 10px 0 12px;
+            background: rgba(120, 173, 255, 0.16);
+        }
+
+        .mode-panel {
+            display: none;
+            min-height: 150px;
+            padding: 10px 12px;
+            border-radius: 8px;
+            background: rgba(4, 18, 40, 0.58);
+            border: 1px dashed rgba(114, 180, 255, 0.25);
+        }
+
+        .mode-panel.active {
+            display: block;
+        }
+
+        .mode-btn-group {
+            display: flex !important;
+            flex-direction: column !important;
+            gap: 6px;
+            margin-top: 2px;
+            max-width: 160px;
+        }
+
+        .mode-btn-group .btn-mode {
+            width: 100%;
+            text-align: center;
+            color: #15a6ff !important;
+            background: rgba(99, 175, 255, 0.12) !important;
+            border: 1px solid rgba(99, 175, 255, 0.26) !important;
+            border-radius: 999px !important;
+            padding: 6px 8px;
+            font-size: 10px !important;
+            font-weight: 400 !important;
+            box-shadow: none !important;
+            transition: border-color .15s ease, background .15s ease, color .15s ease;
+        }
+
+        .mode-btn-group .btn-mode:hover {
+            border-color: rgba(99, 175, 255, 0.55) !important;
+            background: rgba(99, 175, 255, 0.24) !important;
+            transform: none !important;
+        }
+
+        .mode-btn-group .btn-mode.mode-active {
+            color: #fff !important;
+            background: linear-gradient(135deg, #81c5ff, #3b94ec) !important;
+            border-color: #2f86d8 !important;
+            box-shadow: 0 2px 8px rgba(47, 134, 216, 0.4) !important;
+        }
+
+        .mode-panel h5 {
+            margin: 0 0 10px;
+            color: #9fd0ff;
+        }
+
+        .help-block {
+            color: #8ab7e2;
+            margin-bottom: 0;
+        }
+
+        .action-col {
+            display: flex;
+            align-items: flex-start;
+            justify-content: flex-start;
+            padding-top: 22px;
+        }
+
+        .action-col .btn,
+        .config-actions .btn {
+            width: auto;
+        }
+
+        @media (max-width: 991px) {
+            .system-config-page {
+                padding: 10px 8px 12px;
+            }
+
+            .mode-panel {
+                min-height: 0;
+                margin-top: 10px;
+            }
+        }
+    </style>
+</head>
+<body data-page-node-id="5W3jNlbJZuZxMOGAPOg8hU">
+<div id="head" title="{{.head}}" data-page-node-id="CIRfrHvu7BU8bUFYImE2fu"></div>
+<div id="mode" title="{{.mode}}" data-page-node-id="V496jl1GvQKjlem9lZmPty"></div>
+<div id="frequency-range" data-min="{{.minThresholdValue}}" data-max="{{.maxThresholdValue}}" style="display:none;" data-page-node-id="j5m7ldAIIHxpRzRw3SyW6r"></div>
+
+<div class="page-content clearfix system-config-page" data-page-node-id="eXZ9THmjetEe37YVmjP7JH">
+    <div class="row" data-page-node-id="QHGI8VOHZsg2GG7RTbBDWy">
+        <div class="col-sm-12" data-page-node-id="heUYbzrkQxJnu6sSx2YQFR">
+            <div class="config-card" data-page-node-id="4Y8W3ltcsBwKpxwjrJNUI8">
+                <div class="card-title" data-page-node-id="9yxoqbzOUvwKCbfHuiDznr">{{i18n "basic_settings"}}</div>
+                <div class="card-body-inner" data-page-node-id="RQiMmhpNjxCxuQg7F0PAN7">
+                    <div class="row compact-row" data-page-node-id="AyBC7UbTja4homdLeWzkvz">
+                        <div class="col-sm-3" data-page-node-id="nffsyCLKR34KMFYY2qz5cn">
+                            <div class="form-group" data-page-node-id="t6WtOvcpEMSxxy8DoYNiZS">
+                                <label for="networkNameSuffix" data-page-node-id="BevpPx0h18odui5aoRdZN6">{{i18n "communication_network_name"}}</label>
+                                <div class="input-group control-medium" data-page-node-id="uNCGL2eodyK67QAkgujxyw">
+                                    <span class="input-group-addon" data-page-node-id="Dl6KGW8LZFwDAq4PEPDVK8">wnet</span>
+                                    <input type="number" class="form-control" id="networkNameSuffix"
+                                           value="{{.networkNameSuffixValue}}" min="0" max="99" data-page-node-id="x5KDh1nFbzVdjIevmhgoWB">
+                                </div>
+                                <div class="config-actions" data-page-node-id="4qlxcrX9l0MlLJF6UoSC0c">
+                                    <button type="button" class="btn btn-success btn-sm" onclick="submitNetworkName()" data-page-node-id="vhZOcGTRkKmdNxTKi0h2ko">{{i18n "transmission_network_name_setting"}}</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-sm-3" data-page-node-id="81cpcJJkG0ZRzO9LXCeb2w">
+                            <div class="form-group" data-page-node-id="RLN3jetRHmjN6XHOTtZRGY">
+                                <label data-page-node-id="9lm3EXy7KU5BlHRpDY4T8C">{{i18n "bandwidth"}}</label>
+                                <div class="mode-btn-group" id="bandwidthChips" data-page-node-id="6GnwxExjKmW4EHLhLxyOtY">
+                                    <button type="button" class="btn btn-mode{{if eq .selectedBandwidthCode 2}} mode-active{{end}}" data-code="2" onclick="submitBandwidth('2')" data-page-node-id="13cbeM1gk3g5x6EmAZClMO">5M</button>
+                                    <button type="button" class="btn btn-mode{{if eq .selectedBandwidthCode 1}} mode-active{{end}}" data-code="1" onclick="submitBandwidth('1')" data-page-node-id="sjZfdzNPFrE1ifVUpb7FQZ">10M</button>
+                                    <button type="button" class="btn btn-mode{{if eq .selectedBandwidthCode 0}} mode-active{{end}}" data-code="0" onclick="submitBandwidth('0')" data-page-node-id="Ykob69esoiAVhFn3PbJYVa">20M</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-sm-3" data-page-node-id="xd8IcgAqBFE6948BlG6eUT">
+                            <div class="form-group" data-page-node-id="ZeY7lubAvqxzhZuVLCbikZ">
+                                <label data-page-node-id="2neHOqHv5OMwujQS6mUWer">{{i18n "power_amplifier"}}</label>
+                                <div class="mode-btn-group" id="powerChips" data-page-node-id="BfXJJfG0Dr5nxKKnr58XDh">
+                                    <button type="button" class="btn btn-mode{{if eq .selectedPowerCode 1}} mode-active{{end}}" data-code="1" onclick="submitPower('1')" data-page-node-id="pfEeWL5GdhImixVosPMuR3">{{i18n "high"}}</button>
+                                    <button type="button" class="btn btn-mode{{if eq .selectedPowerCode 2}} mode-active{{end}}" data-code="2" onclick="submitPower('2')" data-page-node-id="Iaa9GaEaouAmCBAfXLm3pI">{{i18n "medium"}}</button>
+                                    <button type="button" class="btn btn-mode{{if eq .selectedPowerCode 3}} mode-active{{end}}" data-code="3" onclick="submitPower('3')" data-page-node-id="jE6ubobPeqBy2IIfrP0yxZ">{{i18n "low"}}</button>
+                                </div>
+                            </div>
+                        </div>
+
+
+                        <div class="col-sm-3" data-page-node-id="698lAbgUBC33BtQIiq8wAY">
+                            <div class="form-group" data-page-node-id="CvrPJORylAa9nSRupKDE06">
+                                <label for="businessPortStart" data-page-node-id="39uVGqc87HjryHovtsGbXn">{{i18n "service_data_receiving_port_range"}}</label>
+                                <div class="input-group control-medium" data-page-node-id="momXCeqy2KQI7DVwC9d6oO">
+                                    <input type="number" class="form-control" id="businessPortStart"
+                                           value="{{.businessPortStart}}" min="1024" max="65535" data-page-node-id="trwPz0FBKQCCWFJCVePz4e">
+                                    <span class="input-group-addon" data-page-node-id="pPZwT3RbJXv9mKxaQwE1hL">~</span>
+                                    <input type="number" class="form-control" id="businessPortEnd"
+                                           value="{{.businessPortEnd}}" min="1024" max="65535" data-page-node-id="qYr8Wb2LmD5xHcJ3vNtKe6">
+                                </div>
+                                <div class="config-actions" data-page-node-id="6FwF7hpJqN0xpWLxj8dFwf">
+                                    <button type="button" class="btn btn-success btn-sm" onclick="submitBusinessPort()" data-page-node-id="dC550VRmxl5OchkncDSTu9">{{i18n "transmission_service_port_setting"}}</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row" data-page-node-id="c0QAqLEMpdhd4sNLRn178F">
+        <div class="col-sm-12 col-lg-6" data-page-node-id="BHqv0ZS1aYZhqXVj6nfjXk">
+            <div class="config-card" data-page-node-id="vnLTXmt6K813KUTaARkx47">
+                <div class="card-title" data-page-node-id="z7f1T5awqQus0yEYNrE9SW">{{i18n "operating_mode_and_frequency_settings"}}</div>
+                <div class="card-body-inner" data-page-node-id="RMWUkaH9vmcTXHtBF7gT6Z">
+                    <div class="row compact-row" data-page-node-id="nRBRLYWXvCdbJO20brgHPK">
+                        <div class="col-sm-3" data-page-node-id="hBXhPdiDfI15qqYAPA4x6E">
+                            <div class="form-group" data-page-node-id="NvHJSB8NDbXra0Gegk1mlJ">
+                                <label data-page-node-id="lWKvgkP4VRZVxlvBA3ER05">{{i18n "operating_mode"}}</label>
+                                <div class="mode-btn-group" id="workModeBtnGroup" role="group" aria-label="工作模式" data-page-node-id="x2WA7o33c5kkOGoDEUrvgi">
+                                    <button type="button" class="btn btn-mode{{if eq .selectedWorkModeCode 0}} mode-active{{end}}" data-mode="0" onclick="selectWorkMode('0', true)" data-page-node-id="BtkApXK2b57QuPumqoo78r">{{i18n "fixed_frequency"}}</button>
+                                    <button type="button" class="btn btn-mode{{if eq .selectedWorkModeCode 2}} mode-active{{end}}" data-mode="2" onclick="selectWorkMode('2', true)" data-page-node-id="cXJqVFjHZgAnGXNMOW0UZl">{{i18n "adaptive_frequency_hopping"}}</button>
+                                    <button type="button" class="btn btn-mode{{if eq .selectedWorkModeCode 3}} mode-active{{end}}" data-mode="3" onclick="selectWorkMode('3', true)" data-page-node-id="8kkF4WB5CyfDRbRGHWdXZ3">{{i18n "non_adaptive_frequency_hopping"}}</button>
+                                    <button type="button" class="btn btn-mode{{if eq .selectedWorkModeCode 1}} mode-active{{end}}" data-mode="1" onclick="selectWorkMode('1', true)" data-page-node-id="81azlAi69BZL0c5bekbVW0">{{i18n "adaptive_frequency_selection"}}</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-sm-9" data-page-node-id="XCzNnWZX7XEtwlQgly0YkS">
+                            <div id="fixed-panel" class="mode-panel" data-page-node-id="H85dtyvjySZU4LxrsDT0HF">
+                                <h5 data-page-node-id="7ddlKNQDwdtWXngReb7Pn4">{{i18n "fixed_frequency_mode"}}</h5>
+                                <div class="row compact-row" data-page-node-id="95FMsekoQTO0QSTAAB7ooj">
+                                    <div class="col-sm-8" data-page-node-id="ujdvg2MqEzcx20cYqD1D57">
+                                        <div class="form-group" data-page-node-id="IwCOSehrnzIPnsFeqFziDA">
+                                            <label for="fixedFrequency" data-page-node-id="3MCQ9FQdoqRIyT8pGMwgQf">{{i18n "fixed_operating_frequency_mhz"}}</label>
+                                            <input type="number" class="form-control control-wide" id="fixedFrequency"
+                                                   value="{{.fixedFrequencyValue}}" min="470" max="798" data-page-node-id="fYr6phLctsrd3KH7Nd0dCs">
+                                        </div>
+                                    </div>
+                                    <div class="col-sm-4 action-col" data-page-node-id="GkS4dWLTd1m9DBZUFNPOWG">
+                                        <button type="button" class="btn btn-primary btn-sm" onclick="submitFixedFrequency()" data-page-node-id="ufEBetJ7ymEC87nMUEnZu6">{{i18n "transmission_fixed_frequency_setting_2"}}</button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div id="adaptive-hop-panel" class="mode-panel" data-page-node-id="Fu5CcsuoOEVtECapieKTNB">
+                                <h5 data-page-node-id="hlS2VZoG9aL8SfrRCmE62H">{{i18n "adaptive_frequency_hopping_mode"}}</h5>
+                                <div class="row compact-row" data-page-node-id="0LT6lgsMWGgSDyGs4aUtcM">
+                                    <div class="col-sm-4" data-page-node-id="KyBNv7VsqsjJBZD266dbbB">
+                                        <div class="form-group" data-page-node-id="Ust13fc6PulppulNnTCDBK">
+                                            <label for="adaHopMin" data-page-node-id="z2uk0eL7lxnJLTbhL1Bkc6">{{i18n "start_frequency_mhz"}}</label>
+                                        <input type="number" class="form-control control-medium" id="adaHopMin"
+                                               value="{{.adaHopMinValue}}" min="470" max="798" data-page-node-id="FzcKuXJwSqJN2bDBPMmtsx">
+                                        </div>
+                                    </div>
+                                    <div class="col-sm-4" data-page-node-id="XgkHe8kAXFFseRUChJL8X5">
+                                        <div class="form-group" data-page-node-id="gfFpG8yaCLnoemgARfnimu">
+                                            <label for="adaHopMax" data-page-node-id="hFFi8OPf4fwGv5jfszArQ3">{{i18n "end_frequency_mhz"}}</label>
+                                        <input type="number" class="form-control control-medium" id="adaHopMax"
+                                               value="{{.adaHopMaxValue}}" min="470" max="798" data-page-node-id="LGZP8A2Gdj0Myz2BlU53cT">
+                                        </div>
+                                    </div>
+                                    <div class="col-sm-4 action-col" data-page-node-id="LxKbzRXZ2ipcwlPSXnlvDb">
+                                        <button type="button" class="btn btn-primary btn-sm" onclick="submitAdaptiveHop()" data-page-node-id="hSSbQXEygfPJ7tYWB0fxdl">{{i18n "transmission_frequency_hopping_range"}}</button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div id="non-adaptive-panel" class="mode-panel" data-page-node-id="g3pnN0mMF6XmBEwdYIu3bd">
+                                <h5 data-page-node-id="rMp3YMjYK07UO7RiAvtCY8">{{i18n "non_adaptive_frequency_hopping_mode"}}</h5>
+                                <div class="row compact-row" data-page-node-id="HmZo67qFaLG14iB0FUFK6h">
+                                    <div class="col-sm-8" data-page-node-id="aCvEVAF1Ps8hlQuLklzJqt">
+                                        <div class="form-group" data-page-node-id="U86lSLWefi54TSItv7M20w">
+                                            <label for="notAdaHopTable" data-page-node-id="JEyAwG7McFjUBW3iRjVucp">{{i18n "frequency_table_no"}}</label>
+                                            <select class="form-control control-medium" id="notAdaHopTable" data-page-node-id="tCB5YDcW7vJMPTfy181rUD"></select>
+                                            <span id="notAdaHopPointCount" class="help-block" data-page-node-id="ftPc"></span>
+                                        </div>
+                                    </div>
+                                    <div class="col-sm-4-1 action-col" data-page-node-id="SLsQwXwzizWkDCX1zqpRqS">
+                                        <button type="button" class="btn btn-primary btn-sm" id="submitNonAdaptiveHopBtn" onclick="submitNonAdaptiveHop()" data-page-node-id="cK57SRJTykcVEOXlM8ulQt">{{i18n "transmission_frequency_table_setting"}}</button>
+                                        <button type="button" class="btn btn-default btn-sm" onclick="openFreqTableEditor()">{{i18n "frequency_table_editing"}}</button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div id="adaptive-select-panel" class="mode-panel" data-page-node-id="FgamjhLah8RCCvX6YabnDF">
+                                <h5 data-page-node-id="eFS683KQsPPf0UvsayAfVh">{{i18n "adaptive_frequency_selection_mode"}}</h5>
+                                <p class="help-block" data-page-node-id="z1I2De7GPtAgnJVnm6Scbn">{{i18n "this_mode_operates_within_the_current_syst"}}</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-sm-12 col-lg-6" data-page-node-id="mGw3kwThY8wDnJn2KIGrKh">
+            <div class="config-card" data-page-node-id="Xp5KaWiIuHGaoCBMMHcUlw">
+                <div class="card-title" data-page-node-id="vh3W8jvWdOpzTfkFMSvLRO">{{i18n "advanced_settings"}}</div>
+                    <div class="card-body-inner" data-page-node-id="oqxFvyNCWDuaQ4pE8h9Xsl">
+                        <div class="row compact-row" data-page-node-id="JzbtAsMxEds9ZrvKO9oECR">
+                            <div class="col-sm-4" data-page-node-id="CCGdokyzvZaTpC4tVIAlZh">
+                                <div class="form-group" data-page-node-id="2MVatCmki7RvsmOd5ZzIjN">
+                                    <label for="encryptionMode" data-page-node-id="WI83ln8oHPHXRdtaNH9U72">{{i18n "encryption_method"}}</label>
+                                    <select class="form-control control-narrow" id="encryptionMode" data-page-node-id="KzomGRFGVvC4lRvSZ9XQud">
+                                        <option value="0" {{if eq .selectedEncryptionCode 0}}selected{{end}} data-page-node-id="7QvLxy83kUkupfwNdsGh5U">{{i18n "no_encryption"}}</option>
+                                        <option value="1" {{if eq .selectedEncryptionCode 1}}selected{{end}} data-page-node-id="ErioY2lZ2mIfCU95DBwOHC">DES</option>
+                                    </select>
+                                    </div>
+                                <div class="form-group" data-page-node-id="AjcgIruHHgGEhjZy5DgmTS">
+                                    <label for="encryptionPassword" data-page-node-id="ksyMS8d1nQYpQkh2vsyEjC">{{i18n "encryption_password_data_code"}}</label>
+                                    <input type="text" class="form-control control-narrow" id="encryptionPassword" maxlength="16" pattern="[0-9A-Fa-f]{16}" autocomplete="off" spellcheck="false" value="{{.encryptionPasswordValue}}" placeholder="{{i18n "encryption_password_data_code_must_be_betw"}}" data-page-node-id="XRZwxWBfwYTglumUoBDJL3">
+                                    <div class="config-actions" data-page-node-id="HkAHXzkRX1A1HZNLpckDvl">
+                                        <button type="button" class="btn btn-success btn-sm" onclick="submitEncryption()" data-page-node-id="ICOG4YbLnOrlHvSJpwQArc">{{i18n "transmission_encryption_setting"}}</button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-sm-4" data-page-node-id="05IihS9rbrhcWk2l9LkBu1">
+                                <div id="globalSilentSection" class="form-group" style="{{if not .isMainStation}}display:none;{{end}}" data-page-node-id="65WtPLlLG52R0VzqSdC3JU">
+                                    <label data-page-node-id="rMzRqHRzGWxxExOmTAnXea">{{i18n "global_silent_radiation"}}</label>
+                                    <div class="mode-btn-group" id="globalSilentChips" data-page-node-id="AqI4k0YJSSGZgSC1wX46zF">
+                                        <button type="button" class="btn btn-mode{{if eq .selectedGlobalSilentCode 1}} mode-active{{end}}" data-code="1" onclick="submitGlobalSilent('1')" data-page-node-id="BGH2e2QQMin7k7iRI5jsqf">{{i18n "wake_up"}}</button>
+                                        <button type="button" class="btn btn-mode{{if eq .selectedGlobalSilentCode 2}} mode-active{{end}}" data-code="2" onclick="submitGlobalSilent('2')" data-page-node-id="0wwt63FmaFgE6VnxnzndoB">{{i18n "silent"}}</button>
+                                    </div>
+                                </div>
+                                <div id="globalSilentReadonly" class="help-block" style="{{if .isMainStation}}display:none;{{end}}" data-page-node-id="Zhpua15oVTn2aCMoWGf7nn">{{i18n "the_current_device_is_a_slave_station_glob"}}</div>
+                            </div>
+
+                            <div class="col-sm-4" data-page-node-id="VuB3UUWHNeix8szKvFQZio">
+                                <div class="form-group" data-page-node-id="nbfKOTnu1FpfOV99U3vlPr">
+                                    <label data-page-node-id="hSN8uilYX8IcHaYXVcXWgL">{{i18n "restore_factory_settings"}}</label>
+                                    <div class="config-actions" data-page-node-id="PAZVs9PsF9iObop2AnbOdQ">
+                                        <button type="button" class="btn btn-danger btn-sm" onclick="submitFactoryReset()" data-page-node-id="bhYP1ciJ5HDiqqKomTD13Z">{{i18n "restore_factory_settings"}}</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+    </div>
+</div>
+
+<!-- 频表编辑弹窗（隐藏块，由 layer 打开） -->
+<div id="freqTableModal" style="display:none; padding:16px;">
+    <div id="freqTableListArea">
+        <div style="margin-bottom:10px;">
+            <button type="button" class="btn btn-primary btn-sm" onclick="openFreqTableEdit(null)">{{i18n "add_frequency_table"}}</button>
+        </div>
+        <table class="table table-bordered table-hover table-sm" id="freqTableList" style="margin-bottom:0;">
+            <thead>
+                <tr><th style="width:120px;">{{i18n "frequency_table_no_2"}}</th><th style="width:120px;">{{i18n "total_frequency_dots"}}</th><th>{{i18n "operation"}}</th></tr>
+            </thead>
+            <tbody></tbody>
+        </table>
+    </div>
+    <div id="freqTableEditArea" style="display:none;">
+        <div class="form-group">
+            <label>{{i18n "frequency_table_no_auto_assigned"}}</label>
+            <input type="number" class="form-control" id="ftTableId" min="0" max="99" style="width:160px;">
+        </div>
+        <div style="display:flex; gap:8px; font-weight:bold; margin-bottom:6px;">
+            <span style="flex:1;">{{i18n "frequency_dot_no_0_511"}}</span>
+            <span style="flex:1;">{{i18n "frequency_mhz_470_790"}}</span>
+            <span style="width:60px;"></span>
+        </div>
+        <div id="freqPointRows"></div>
+        <!-- 批量添加频点区域 -->
+        <div style="display:flex; gap:8px; align-items:flex-end; margin:10px 0 6px; padding:8px; border:1px dashed #ccc; border-radius:4px;">
+            <div style="flex:1;">
+                <label style="display:block; font-size:12px;">{{i18n "start_frequency_mhz_2"}}</label>
+                <input type="number" class="form-control input-sm" id="batchStartFreq" min="470" max="798" value="470" style="width:100%;">
+            </div>
+            <div style="flex:1;">
+                <label style="display:block; font-size:12px;">{{i18n "step_mhz"}}</label>
+                <input type="number" class="form-control input-sm" id="batchStep" min="1" value="5" style="width:100%;">
+            </div>
+            <div style="flex:1;">
+                <label style="display:block; font-size:12px;">{{i18n "number_of_frequency_dots"}}</label>
+                <input type="number" class="form-control input-sm" id="batchCount" min="1" value="10" style="width:100%;">
+            </div>
+            <button type="button" class="btn btn-default btn-sm" onclick="batchAddFreqPoints()">{{i18n "batch_generate"}}</button>
+        </div>
+        <button type="button" class="btn btn-default btn-sm" style="margin-top:6px;" onclick="addFreqPointRow()">{{i18n "add_frequency_dot"}}</button>
+        <div style="margin-top:8px;"><span>{{i18n "total_frequency_dots_2"}}</span><span id="ftPointCount">0</span><span>{{i18n "m_512_max"}}</span></div>
+        <div style="margin-top:12px;">
+            <button type="button" class="btn btn-success btn-sm" onclick="saveFreqTable()">{{i18n "save"}}</button>
+            <button type="button" class="btn btn-default btn-sm" onclick="backToFreqTableList()">{{i18n "back_to_list"}}</button>
+        </div>
+    </div>
+</div>
+
+<script>window.I18N=window.I18N||{dict:{},t:function(k,f){return f||k;}};</script>
+	<script src="/i18n/messages.js"></script>
+	<script src="/js/i18n-switch.js"></script>
+	<script src="/js/jquery-1.9.1.min.js"></script>
+<script src="assets/js/bootstrap.min.js"></script>
+<script src="assets/layer/layer.js" type="text/javascript"></script>
+<script src="/js/common.js"></script>
+<script src="/js/freqtable.js"></script>
+<script>
+    window.FREQ_TABLE_PREFIX = '/systemconfig';
+    window.currentNotAdaHopValue = {{.notAdaHopValue}};
+</script>
+
+<script>
+    function getFrequencyRange() {
+        var rangeNode = $("#frequency-range");
+        return {
+            min: parseInt(rangeNode.attr("data-min") || "470", 10),
+            max: parseInt(rangeNode.attr("data-max") || "798", 10)
+        };
+    }
+
+    function validateFrequencyValue(value, label) {
+        var range = getFrequencyRange();
+        return validateRange(value, label, range.min, range.max);
+    }
+
+    function setFieldValueIfIdle(id, value) {
+        var target = document.getElementById(id);
+        if (!target || document.activeElement === target) {
+            return;
+        }
+        $(target).val(value == null ? "" : String(value));
+    }
+
+    function submitNetworkName() {
+        postConfig("systemconfig/networkName", {suffix: $("#networkNameSuffix").val() || 0});
+    }
+
+    function submitBusinessPort() {
+        var startPort = parseInt($("#businessPortStart").val() || "0", 10);
+        var endPort = parseInt($("#businessPortEnd").val() || "0", 10);
+        if (!validateRange(startPort, I18N.t('start_service_data_port','起始业务数据端口'), 1024, 65535) ||
+            !validateRange(endPort, I18N.t('end_service_data_port','结尾业务数据端口'), 1024, 65535)) {
+            return;
+        }
+        if (startPort > endPort) {
+            layer.msg(I18N.t('the_start_port_cannot_be_greater_than_the','起始端口不能大于结尾端口'), {icon: 5, time: 2000});
+            return;
+        }
+        // 控制端口 3409 / 上报端口 3419 已在主控侧挖孔排除，端口区间允许与其重叠
+        postConfig("systemconfig/businessPort", {startPort: startPort, endPort: endPort});
+    }
+
+    function submitBandwidth(code) {
+        postConfig("systemconfig/bandwidth", {code: code});
+    }
+
+    function submitPower(code) {
+        postConfig("systemconfig/power", {code: code});
+    }
+
+    function activateWorkModeButton(code) {
+        $("#workModeBtnGroup .btn-mode").removeClass("mode-active");
+        $("#workModeBtnGroup .btn-mode[data-mode='" + code + "']").addClass("mode-active");
+    }
+
+    function activateBandwidthButton(code) {
+        $("#bandwidthChips .btn-mode").removeClass("mode-active");
+        $("#bandwidthChips .btn-mode[data-code='" + code + "']").addClass("mode-active");
+    }
+
+    function activatePowerButton(code) {
+        $("#powerChips .btn-mode").removeClass("mode-active");
+        $("#powerChips .btn-mode[data-code='" + code + "']").addClass("mode-active");
+    }
+
+    function activateGlobalSilentButton(code) {
+        $("#globalSilentChips .btn-mode").removeClass("mode-active");
+        $("#globalSilentChips .btn-mode[data-code='" + code + "']").addClass("mode-active");
+    }
+
+    function showWorkModePanel(code) {
+        $(".mode-panel").removeClass("active");
+        var c = String(code);
+        if (c === "0") {
+            $("#fixed-panel").addClass("active");
+        } else if (c === "1") {
+            $("#adaptive-select-panel").addClass("active");
+        } else if (c === "2") {
+            $("#adaptive-hop-panel").addClass("active");
+        } else if (c === "3") {
+            $("#non-adaptive-panel").addClass("active");
+        }
+    }
+
+    // 点击模式按钮：切换频率面板 + 自动下发设置指令
+    // 注意：高亮不再在点击时乐观移动，改由轮询按「当前实际工作模式」驱动（activateWorkModeButton），
+    // 保证高亮始终停在当前所处的工作模式上，点击后不会短暂跑到被点按钮。
+    function selectWorkMode(code, send) {
+        showWorkModePanel(code);
+        if (send) {
+            postConfig("systemconfig/workMode", {code: code});
+        }
+    }
+
+    function submitFixedFrequency() {
+        var frequency = parseInt($("#fixedFrequency").val(), 10);
+        if (!validateFrequencyValue(frequency, I18N.t('fixed_operating_frequency','定频工作频率'))) {
+            return;
+        }
+        postConfig("systemconfig/frequency/fixed", {frequency: frequency});
+    }
+
+    function submitAdaptiveHop() {
+        var start = parseInt($("#adaHopMin").val(), 10);
+        var end = parseInt($("#adaHopMax").val(), 10);
+        if (!validateFrequencyValue(start, I18N.t('start_frequency','起始频率')) || !validateFrequencyValue(end, I18N.t('end_frequency','结束频率'))) {
+            return;
+        }
+        if (start >= end) {
+            layer.msg(I18N.t('the_start_frequency_must_be_less_than_the','起始频率必须小于结束频率'), {icon: 5, time: 2000});
+            return;
+        }
+        postConfig("systemconfig/frequency/adaptiveHop", {
+            start: start,
+            end: end
+        });
+    }
+
+    function submitNonAdaptiveHop() {
+        var tableId = parseInt($("#notAdaHopTable").val(), 10);
+        if (isNaN(tableId)) {
+            layer.msg(I18N.t('please_create_and_select_a_frequency_table','请先在「频表编辑」中创建并选择频表'), {icon: 5, time: 2000});
+            return;
+        }
+        postConfig("systemconfig/frequency/nonAdaptiveHop", {tableId: tableId});
+    }
+
+    function updateEncryptionPasswordVisibility() {
+        var showPassword = $("#encryptionMode").val() === "1";
+        $("label[for='encryptionPassword']").toggle(showPassword);
+        $("#encryptionPassword").toggle(showPassword);
+    }
+
+    function submitEncryption() {
+        var mode = $("#encryptionMode").val();
+        var password = $("#encryptionPassword").val().trim();
+        if (mode === "1" && !/^[0-9A-Fa-f]{16}$/.test(password)) {
+            layer.msg(I18N.t('encryption_password_data_code_must_be_betw','加密密码须为16个十六进制字符'), {icon: 5, time: 2000});
+            return;
+        }
+        postConfig("systemconfig/encryption", {
+            mode: mode,
+            password: password
+        });
+    }
+
+    function submitGlobalSilent(code) {
+        postConfig("systemconfig/globalSilent", {code: code});
+    }
+
+    function submitFactoryReset() {
+        layer.confirm(I18N.t('restoring_factory_settings_will_clear_the','恢复出厂设置将清除设备当前配置并恢复出厂默认值，是否继续？'), {
+            btn: [I18N.t('ok','确定'), I18N.t('cancel','取消')],
+            icon: 3
+        }, function () {
+            postConfig("systemconfig/factoryReset", {});
+        });
+    }
+
+    // 原 toggleModePanels 已移除：频率面板改由 showWorkModePanel(code) 按按钮 data-mode 驱动
+
+    $(function () {
+        var initMode = $("#workModeBtnGroup .btn-mode.mode-active").attr("data-mode") || "0";
+        showWorkModePanel(initMode);
+
+        showAckNackToast();
+        $("#encryptionMode").on("change", updateEncryptionPasswordVisibility);
+        updateEncryptionPasswordVisibility();
+
+        setInterval(function () {
+            $.getJSON("/systemconfig/snapshot", function (snap) {
+                if (snap.selectedBandwidthCode !== undefined) {
+                    activateBandwidthButton(snap.selectedBandwidthCode);
+                }
+                if (snap.selectedPowerCode !== undefined) {
+                    activatePowerButton(snap.selectedPowerCode);
+                }
+                if (snap.selectedWorkModeCode !== undefined) {
+                    activateWorkModeButton(snap.selectedWorkModeCode);
+                    showWorkModePanel(snap.selectedWorkModeCode);
+                }
+                if (snap.selectedGlobalSilentCode !== undefined) {
+                    activateGlobalSilentButton(snap.selectedGlobalSilentCode);
+                }
+                setFieldValueIfIdle("fixedFrequency", snap.fixedFrequencyValue);
+                setFieldValueIfIdle("adaHopMin", snap.adaHopMinValue);
+                setFieldValueIfIdle("adaHopMax", snap.adaHopMaxValue);
+                if (snap.notAdaHopValue !== undefined) {
+                    window.currentNotAdaHopValue = snap.notAdaHopValue;
+                    setFieldValueIfIdle("notAdaHopTable", snap.notAdaHopValue);
+                }
+                if (snap.isMainStation) {
+                    $("#globalSilentSection").show();
+                    $("#globalSilentReadonly").hide();
+                } else {
+                    $("#globalSilentSection").hide();
+                    $("#globalSilentReadonly").show();
+                }
+            }).fail(function () {
+                // 轮询失败（设备未连接/网络抖动）静默跳过，不影响表单填写
+            });
+        }, 3000);
+    });
+</script>
+</body>
+</html>

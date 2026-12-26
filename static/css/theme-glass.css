@@ -1,0 +1,46 @@
+/*
+ * theme-glass.css —— 业务详情页「深色玻璃卡片」设计规范（单一事实来源）
+ * 以 communiinfo / systemconfig 等页的内联玻璃卡片样式为基准，沉淀为 CSS 变量 + 共享类。
+ * 业务页只需 <link rel="stylesheet" href="css/theme-glass.css">，并从各自 <style> 中删除下列重复规则。
+ */
+:root {
+    --glass-bg: rgba(6, 27, 56, 0.82);
+    --glass-border: rgba(83, 160, 255, 0.28);
+    --glass-radius: 10px;
+    --glass-shadow: 0 10px 24px rgba(0, 0, 0, 0.18);
+    --glass-title-from: rgba(16, 92, 169, 0.9);
+    --glass-title-to: rgba(17, 48, 97, 0.65);
+    --text-primary: #ffffff;
+    --text-secondary: #8ab7e2;
+    --text-accent: #9fd0ff;
+    --surface-inset: rgba(4, 18, 40, 0.5);
+    --border-inset: rgba(83, 160, 255, 0.18);
+    --accent: #53a0ff;
+}
+
+/* 共享：深色玻璃卡片容器（业务详情页 .config-card 与信息主页 .summary-card 通用） */
+.config-card,
+.summary-card {
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--glass-radius);
+    box-shadow: var(--glass-shadow);
+    margin-bottom: 14px;
+    overflow: hidden;
+}
+
+/* 共享：卡片标题栏（渐变） */
+.config-card .card-title,
+.summary-card .card-title {
+    background: linear-gradient(90deg, var(--glass-title-from), var(--glass-title-to));
+    color: var(--text-primary);
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    padding: 10px 14px;
+}
+
+/* 共享：卡片内容内边距 */
+.card-body-inner {
+    padding: 14px 16px;
+}

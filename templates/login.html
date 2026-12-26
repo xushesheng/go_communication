@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+    <link rel="stylesheet" type="text/css" href="/css/reset.css"/>
+    <link rel="stylesheet" type="text/css" href="/css/scanboardLogin.css"/>
+    <link href="assets/css/bootstrap.min.css" rel="stylesheet"/>
+    <!--[if IE 7]>
+    <link rel="stylesheet" href="/css/font-awesome-ie7.min.css"/>
+    <![endif]-->
+    <link rel="stylesheet" href="/css/style.css"/>
+    <!--[if lte IE 8]>
+    <link rel="stylesheet" href="assets/css/ace-ie.min.css"/>
+    <![endif]-->
+    <title>{{i18n "login"}}</title>
+</head>
+<body>
+<div class="wp">
+    <div class="boardLogin">
+        <a class="logo">
+            <img src="/images/wxtx.png" width="326" height="65">
+        </a>
+        <form action="/login" method="post">
+            <fieldset>
+                <div class="inpGroup">
+                    <span class="loginIco1"></span>
+                    <input name="name" type="text" id="username" placeholder="{{i18n "please_enter_your_username"}}"/>
+                </div>
+                <div class="prompt">
+                    <p class="error">{{i18n "username_is_incorrect_or_does_not_exist"}}</p>
+                </div>
+
+                <div class="inpGroup">
+                    <span class="loginIco2"></span>
+                    <input name="password" type="password" id="userpwd" placeholder="{{i18n "please_enter_your_password"}}"/>
+                </div>
+                <div class="prompt">
+                    <p class="error">{{i18n "username_is_incorrect_or_does_not_exist"}}</p>
+                </div>
+                <span style="font-size:15px;text-align: center;color: #ff0000bf">{{.msg}}</span>
+                <div class="space"></div>
+                <div class="clearfix">
+                    <button type="submit" class="width-35 pull-right btn btn-sm btn-primary1"
+                            id="login_btn">
+                        <i class="icon-key"></i><span>{{i18n "login"}}
+                    </span></button>
+                </div>
+                <div class="space-4"></div>
+                <!--button type="submit" class="animation-link submit" id="login_btn"><i class="icon-key"></i>登录</button-->
+            </fieldset>
+        </form>
+    </div>
+</div>
+<div id="particles-js"></div>
+<script>window.I18N=window.I18N||{dict:{},t:function(k,f){return f||k;}};</script>
+<script src="/i18n/messages.js"></script>
+<script src="/js/i18n-switch.js"></script>
+<script src="/js/jquery-1.9.1.min.js"></script>
+<script src="assets/layer/layer.js" type="text/javascript"></script>
+<script src="/js/particles.min.js"></script>
+<script src="/js/app.js"></script>
+<script>
+    $('#login_btn').on('click', function () {
+        var num = 0;
+        var str = "";
+        $("input[type$='text'],input[type$='password']").each(function (n) {
+            if ($(this).val() == "") {
+                layer.alert(str += "" + $(this).attr("name") + I18N.t('cannot_be_empty_r_n','不能为空！\r\n'), {
+                    title: I18N.t('prompt_box','提示框'),
+                    icon: 0,
+                });
+                num++;
+                return false;
+            }
+        });
+        if (num > 0) {
+            return false;
+        } else {
+            return true;
+        }
+    });
+</script>
+</body>
+</html>

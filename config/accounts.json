@@ -1,0 +1,10 @@
+{
+  "admin": {
+    "username": "administer",
+    "passwordHash": "$2a$10$vbvUEjymyYWPSIYsaVDx5erVX40xzdkgY90zKu8R6AWbJuMp9qkdS"
+  },
+  "user": {
+    "username": "admin",
+    "passwordHash": "$2a$10$KjpPvreRebU8CfRxE4MjK.qcBoamMX0wEtn/81kNhCoAV/2R7Zuya"
+  }
+}

@@ -1,0 +1,87 @@
+[
+  {
+    "frequency": 470,
+    "power1Attenuation": -1,
+    "power2Attenuation": 1
+  },
+  {
+    "frequency": 490,
+    "power1Attenuation": -2,
+    "power2Attenuation": 2
+  },
+  {
+    "frequency": 510,
+    "power1Attenuation": 0,
+    "power2Attenuation": 0
+  },
+  {
+    "frequency": 530,
+    "power1Attenuation": 0,
+    "power2Attenuation": 0
+  },
+  {
+    "frequency": 550,
+    "power1Attenuation": 0,
+    "power2Attenuation": 0
+  },
+  {
+    "frequency": 570,
+    "power1Attenuation": 0,
+    "power2Attenuation": 0
+  },
+  {
+    "frequency": 590,
+    "power1Attenuation": 0,
+    "power2Attenuation": 0
+  },
+  {
+    "frequency": 610,
+    "power1Attenuation": 0,
+    "power2Attenuation": 0
+  },
+  {
+    "frequency": 630,
+    "power1Attenuation": 0,
+    "power2Attenuation": 0
+  },
+  {
+    "frequency": 650,
+    "power1Attenuation": 0,
+    "power2Attenuation": 0
+  },
+  {
+    "frequency": 670,
+    "power1Attenuation": 0,
+    "power2Attenuation": 0
+  },
+  {
+    "frequency": 690,
+    "power1Attenuation": 0,
+    "power2Attenuation": 0
+  },
+  {
+    "frequency": 710,
+    "power1Attenuation": 0,
+    "power2Attenuation": 0
+  },
+  {
+    "frequency": 730,
+    "power1Attenuation": 0,
+    "power2Attenuation": 0
+  },
+  {
+    "frequency": 750,
+    "power1Attenuation": 0,
+    "power2Attenuation": 0
+  },
+  {
+    "frequency": 770,
+    "power1Attenuation": 0,
+    "power2Attenuation": 0
+  },
+  {
+    "frequency": 790,
+    "power1Attenuation": 0,
+    "power2Attenuation": 0
+  }
+]
